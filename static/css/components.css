@@ -1,0 +1,1069 @@
+/* ============================================================================
+   PringKu Komponen Antarmuka (PRD Bagian 12.4.6 & 12.4.8)
+   ============================================================================ */
+
+/* ---------- Tombol ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-btn-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-btn-primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: #FFFFFF;
+    color: var(--text-dark);
+    border-color: var(--border-sage);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--sage-soft);
+    border-color: var(--sage);
+}
+
+.btn-danger {
+    background-color: #FFFFFF;
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--danger-bg);
+}
+
+.btn:disabled,
+.btn.is-disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    border-color: var(--disabled-border);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-sm {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.btn-xs {
+    padding: 5px 10px;
+    font-size: 12px;
+    gap: 5px;
+}
+
+.btn-xs svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ---------- Tautan Aksi (Kontras Aman WCAG >= 4.5:1) ---------- */
+
+.action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-text);
+    transition: opacity 0.15s ease;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Formulir & Input ---------- */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.required-mark {
+    color: var(--danger);
+    margin-left: 2px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-dark);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    background-color: #FFFFFF;
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+    box-shadow: var(--focus-ring-danger);
+}
+
+.form-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--danger-text);
+}
+
+.form-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* ---------- Chip Filter & Kategori ---------- */
+
+.chip-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.chip-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+    background-color: var(--primary-soft);
+}
+
+.chip.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-dark);
+}
+
+/* ---------- Badge Status & Ketersediaan (§12.4.2.c) ---------- */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.badge-stock {
+    padding: 3px 10px;
+    border-radius: var(--radius-md);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-available,
+.status-confirmed,
+.status-completed,
+.payment-paid {
+    background-color: var(--badge-confirmed-bg);
+    color: var(--badge-confirmed-text);
+}
+
+.badge-limited,
+.status-waiting {
+    background-color: var(--badge-waiting-bg);
+    color: var(--badge-waiting-text);
+}
+
+.status-preparing,
+.payment-unpaid {
+    background-color: var(--badge-preparing-bg);
+    color: var(--badge-preparing-text);
+}
+
+.status-ready {
+    background-color: var(--badge-ready-bg);
+    color: var(--badge-ready-text);
+}
+
+.status-cancelled {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.badge-out {
+    background-color: var(--badge-out-bg);
+    color: var(--badge-out-text);
+}
+
+.badge-xs {
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
+/* Badge Peran & Kategori Log Admin */
+.role-student,
+.log-cat-auth {
+    background-color: var(--badge-ready-bg);
+    color: var(--badge-ready-text);
+}
+
+.role-mitra,
+.log-cat-menu {
+    background-color: var(--badge-preparing-bg);
+    color: var(--badge-preparing-text);
+}
+
+.role-admin,
+.log-cat-user {
+    background-color: var(--sage-soft);
+    color: var(--sage-dark);
+}
+
+.log-cat-order {
+    background-color: var(--badge-waiting-bg);
+    color: var(--badge-waiting-text);
+}
+
+.log-cat-profile {
+    background-color: #F3E8FF;
+    color: #6B21A8;
+}
+
+.log-cat-system {
+    background-color: var(--disabled-bg);
+    color: var(--text-muted);
+}
+
+/* ---------- Kartu Umum, Hero, Statistik, & AI ---------- */
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 20px;
+}
+
+.hero-card {
+    background-color: var(--primary-soft);
+    border: 1px solid var(--primary-hover);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-hero);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-title {
+    font-size: 24px;
+    color: var(--sage-dark);
+    margin-bottom: 8px;
+}
+
+.hero-desc {
+    font-size: 14px;
+    color: var(--text-dark);
+    max-width: 480px;
+}
+
+.hero-visual {
+    width: 210px;
+    height: 110px;
+    border-radius: var(--radius-lg);
+    background: #FFFFFF;
+    border: 1px dashed var(--primary-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 10px;
+}
+
+/* Grid Statistik 2x2 pada semua ukuran layar (§12.4.4 & §12.4.7) */
+.stats-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+}
+
+.stat-value {
+    font-size: clamp(18px, 4.6vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.stat-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Kartu Asisten / Wawasan AI */
+.ai-card {
+    background-color: var(--primary-soft);
+    border: 1px solid var(--sage-medium);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    box-shadow: var(--shadow-ai);
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-card::after {
+    content: "";
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    top: -22px;
+    right: -22px;
+    pointer-events: none;
+}
+
+.ai-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.ai-pill svg {
+    width: 14px;
+    height: 14px;
+    color: var(--sage-dark);
+}
+
+.ai-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-bottom: 8px;
+}
+
+.ai-text {
+    font-size: 13px;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+.ai-disclaimer {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ---------- Kartu Makanan (§12.4.6) ---------- */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.food-grid-2col {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.food-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    cursor: pointer;
+}
+
+.food-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(51, 40, 26, 0.07);
+    border-color: var(--primary-hover);
+}
+
+.food-card.is-out {
+    opacity: 0.68;
+}
+
+.food-card-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #FDF3D2 0%, #FBE8B4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.food-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.food-placeholder-icon {
+    width: 34px;
+    height: 34px;
+    color: #C9B99A;
+}
+
+.food-cart-fab {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background-color: var(--sage);
+    color: #FFFFFF;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(63, 92, 63, 0.22);
+    transition: background-color 0.16s ease, transform 0.16s ease;
+    z-index: 2;
+}
+
+.food-cart-fab:hover {
+    background-color: var(--sage-dark);
+    transform: scale(1.06);
+}
+
+.food-cart-fab svg {
+    width: 18px;
+    height: 18px;
+}
+
+.food-card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.food-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.food-card-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.food-card-canteen {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.food-card-canteen svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.food-card-footer {
+    margin-top: auto;
+}
+
+/* ---------- Modal (§12.4.6) ---------- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(51, 40, 26, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+.modal-backdrop.is-open {
+    display: flex;
+}
+
+.modal-dialog {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-shadow: 0 16px 40px rgba(51, 40, 26, 0.18);
+    animation: modalPop 0.18s ease-out;
+}
+
+.modal-dialog.modal-qris {
+    max-width: 380px;
+    text-align: center;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--sage-dark);
+}
+
+.modal-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--primary-soft);
+    color: var(--text-dark);
+}
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions.single-col {
+    grid-template-columns: 1fr;
+}
+
+/* ---------- Opsi Pembayaran & QRIS (§12.4.6) ---------- */
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.payment-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.payment-option.is-selected {
+    border-color: var(--sage);
+    background-color: var(--sage-soft);
+    color: var(--sage-dark);
+    box-shadow: 0 0 0 2px rgba(127, 175, 124, 0.25);
+}
+
+.payment-option.is-error {
+    border-color: var(--danger);
+}
+
+.qris-box {
+    width: 220px;
+    height: 220px;
+    margin: 14px auto;
+    padding: 10px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-color);
+    background: #FFFFFF;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qris-box svg {
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.2s ease;
+}
+
+.qris-box.is-expired svg {
+    opacity: 0.12;
+}
+
+.qris-expired-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--danger-text);
+}
+
+.qris-box.is-expired .qris-expired-overlay {
+    display: flex;
+}
+
+.qris-timer {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--sage-dark);
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 12px;
+}
+
+.qris-timer.is-urgent {
+    color: var(--danger-text);
+}
+
+.qris-total-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+}
+
+.qris-disclaimer {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* ---------- Stepper Jumlah ---------- */
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.qty-btn:hover:not(:disabled) {
+    background: var(--primary-soft);
+    border-color: var(--accent);
+}
+
+.qty-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Indikator Tahapan Pesanan Mitra (4 Segmen) ---------- */
+
+.order-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.stepper-seg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.stepper-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background-color: #EEE6D3;
+}
+
+.stepper-seg.is-done .stepper-bar {
+    background-color: var(--sage);
+}
+
+.stepper-seg.is-active .stepper-bar {
+    background-color: var(--accent);
+}
+
+.stepper-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stepper-seg.is-active .stepper-label {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+/* ---------- Kotak Unggah Foto (§12.4.6) ---------- */
+
+.upload-dropzone {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 4 / 3;
+    border: 2px dashed var(--border-sage);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-input);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.upload-dropzone:hover {
+    border-color: var(--sage);
+    background-color: var(--sage-soft);
+}
+
+.upload-dropzone.has-image {
+    border-style: solid;
+    border-color: var(--border-color);
+}
+
+.upload-dropzone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 320px;
+    margin-top: 10px;
+}
+
+/* ---------- Keadaan Kosong ---------- */
+
+.empty-state {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 40px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.empty-state svg {
+    width: 48px;
+    height: 48px;
+    color: #C9B99A;
+}
+
+.empty-state h3 {
+    font-size: 16px;
+    color: var(--sage-dark);
+}
+
+.empty-state p {
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 380px;
+    margin-bottom: 6px;
+}
+
+/* ---------- Flash Alerts & Toast ---------- */
+
+.flash-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-success {
+    background: var(--sage-soft);
+    color: var(--sage-dark);
+    border: 1px solid var(--border-sage);
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+.alert-warning {
+    background: var(--badge-preparing-bg);
+    color: var(--badge-preparing-text);
+    border: 1px solid var(--primary-hover);
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    background-color: var(--sage-dark);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-toast);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+    max-width: 460px;
+    text-align: center;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast.is-error {
+    background-color: var(--danger-text);
+}
+
+/* ---------- Responsivitas Komponen (§12.4.7 & §12.4.8) ---------- */
+
+@media (max-width: 768px) {
+    .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .stats-grid-2x2 {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .food-grid,
+    .food-grid-2col {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .food-card-name {
+        font-size: 13px;
+    }
+
+    .qty-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .toast {
+        width: 90%;
+        bottom: calc(var(--bottom-nav-height) + 16px);
+    }
+}
+
+@media (max-width: 400px) {
+    .food-grid,
+    .food-grid-2col {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card {
+        flex-direction: row;
+    }
+
+    .food-card-media {
+        width: 116px;
+        min-width: 116px;
+        aspect-ratio: auto;
+    }
+
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+}

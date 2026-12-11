@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block content %}
+<a href="{{ back_url }}" class="back-btn" aria-label="Kembali">
+  {{ icon('arrow-left') }} <span>Kembali</span>
+</a>
+
+<div class="form-card-narrow">
+  <form id="profileForm" method="post" enctype="multipart/form-data" novalidate>
+    <input type="hidden" id="removeProfilePhotoInput" name="remove_photo" value="0">
+    <input type="file" id="profileImageInput" name="profile_image" accept=".jpg,.jpeg,.png" style="display:none;">
+
+    <div class="profile-avatar-block">
+      <div class="avatar avatar-lg" id="profilePreviewAvatar" data-initials="{{ form_data.name|initials }}">
+        {% if current_user.profile_image %}
+          <img src="{{ url_for('static', filename=current_user.profile_image) }}" alt="Foto profil">
+        {% else %}
+          {{ form_data.name|initials }}
+        {% endif %}
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted);">Pratinjau Foto Profil</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="profileName">Nama Lengkap <span class="required-mark">*</span></label>
+      <input
+        type="text"
+        id="profileName"
+        name="name"
+        class="form-control {% if errors.get('name') %}is-invalid{% endif %}"
+        value="{{ form_data.name }}"
+        required
+      >
+      <span class="form-error" id="profileNameError">{{ errors.get('name', '') }}</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="profilePhone">Nomor Telepon <span class="required-mark">*</span></label>
+      <input
+        type="tel"
+        id="profilePhone"
+        name="phone_number"
+        class="form-control {% if errors.get('phone_number') %}is-invalid{% endif %}"
+        value="{{ form_data.phone_number }}"
+        placeholder="081234567890 atau +62 812-3456-7890"
+        required
+      >
+      <span class="form-error" id="profilePhoneError">{{ errors.get('phone_number', '') }}</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Foto Profil</label>
+      <div class="upload-actions" style="max-width: 100%;">
+        <button type="button" class="btn btn-secondary" id="uploadProfilePhotoBtn">
+          {{ 'Ubah Foto' if current_user.profile_image else 'Unggah Foto' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger"
+          id="deleteProfilePhotoBtn"
+          {% if not current_user.profile_image %}disabled{% endif %}
+        >
+          Hapus Foto
+        </button>
+      </div>
+      <span class="form-hint">Format: JPG, PNG (maks. 5 MB). Foto baru tersimpan setelah klik "Simpan Perubahan".</span>
+      {% if errors.get('profile_image') %}
+        <span class="form-error">{{ errors.get('profile_image') }}</span>
+      {% endif %}
+    </div>
+
+    <div class="modal-actions" style="margin-top: 24px;">
+      <a href="{{ back_url }}" class="btn btn-secondary">Batal</a>
+      <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

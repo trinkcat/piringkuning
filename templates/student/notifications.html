@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Notifikasi — PringKu{% endblock %}
+
+{% block content %}
+{% if notifications %}
+  <div class="notif-list">
+    {% for n in notifications %}
+      <article class="notif-card">
+        <div class="notif-icon-circle">
+          {% if n.notification_type == 'order_confirmed' %}
+            {{ icon('check-circle') }}
+          {% elif n.notification_type == 'order_ready' %}
+            {{ icon('shopping-bag') }}
+          {% elif n.notification_type == 'promo' %}
+            {{ icon('tag') }}
+          {% else %}
+            {{ icon('bell') }}
+          {% endif %}
+        </div>
+        <div>
+          <h3 class="notif-title">{{ n.title }}</h3>
+          <p class="notif-message">{{ n.message }}</p>
+          <p class="notif-time">{{ n.created_at }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    {{ icon('bell') }}
+    <h3>Belum ada notifikasi</h3>
+    <p>Pemberitahuan mengenai konfirmasi pesanan dan kesiapan makanan akan muncul di sini.</p>
+    <a href="{{ url_for('student.dashboard') }}" class="btn btn-primary">Kembali ke Beranda</a>
+  </div>
+{% endif %}
+{% endblock %}

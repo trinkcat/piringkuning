@@ -1,0 +1,90 @@
+/* ============================================================================
+   PringKu Design Tokens (PRD Bagian 12.4.2, 12.4.3, 12.4.4)
+   Ubah warna, tipografi, radius, atau bayangan di satu tempat ini.
+   ============================================================================ */
+
+:root {
+    /* Kelompok 1 — Warna merek: kuning (dominan) */
+    --primary: #FDE49C;
+    --primary-hover: #F4D47C;
+    --primary-soft: #FEF3D0;
+
+    /* Kelompok 2 — Warna merek: oranye (aksi utama) */
+    --accent: #F5A623;
+    --accent-soft: #FCE3B8;
+    --accent-text: #925A00; /* Kontras WCAG >= 4.5:1 di atas latar putih (§12.4.2) */
+
+    /* Kelompok 3 — Warna merek: hijau sage (keberlanjutan, sukses, judul) */
+    --sage-soft: #E6F0E5;
+    --sage-medium: #A4C3A2;
+    --sage: #7FAF7C;
+    --sage-deep: #4E7A4C;
+    --sage-dark: #3F5C3F;
+
+    /* Kelompok 4 — Latar */
+    --bg-main: #FFFDF5;
+    --bg-sidebar: #FFFFFF;
+    --bg-card: #FFF9EB;
+    --bg-input: #FAFAFA;
+
+    /* Kelompok 5 — Teks */
+    --text-dark: #33281A;
+    --text-muted: #7A6E5D;
+
+    /* Kelompok 6 — Bingkai & pemisah */
+    --border-color: #F0E5D0;
+    --border-sage: #D5E3D4;
+
+    /* Kelompok 7 — Warna status */
+    --success: #5A9E6D;
+    --warning: #F5A623;
+    --info: #5C9CE6;
+    --danger: #E85D4A;
+    --danger-text: #B23A2B;
+    --danger-bg: #FDE2DE;
+    --danger-border: #F0C2BB;
+
+    /* Status badge spesifik (§12.4.2.c) */
+    --badge-waiting-bg: #FDE49C;
+    --badge-waiting-text: #7A5200;
+    --badge-confirmed-bg: #E6F0E5;
+    --badge-confirmed-text: #3F5C3F;
+    --badge-preparing-bg: #FCE3B8;
+    --badge-preparing-text: #925A00;
+    --badge-ready-bg: #E0F2FE;
+    --badge-ready-text: #0369A1;
+    --badge-out-bg: #FEE2E2;
+    --badge-out-text: #B91C1C;
+
+    /* Nonaktif */
+    --disabled-bg: #EEEBE6;
+    --disabled-text: #A8A29A;
+    --disabled-border: #E0DCD5;
+
+    /* Tipografi */
+    --font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Radius sudut membulat (§12.4.4) */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-card: 14px;
+    --radius-xl: 16px;
+    --radius-pill: 20px;
+    --radius-full: 50%;
+
+    /* Bayangan (§12.4.4) */
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.03);
+    --shadow-sidebar: 2px 0 12px rgba(127, 175, 124, 0.06);
+    --shadow-btn-primary: 0 3px 8px rgba(245, 166, 35, 0.25);
+    --shadow-btn-primary-hover: 0 5px 14px rgba(245, 166, 35, 0.4);
+    --shadow-hero: 0 6px 18px rgba(245, 166, 35, 0.1);
+    --shadow-ai: 0 4px 14px rgba(245, 166, 35, 0.15);
+    --shadow-toast: 0 8px 24px rgba(127, 175, 124, 0.3);
+    --focus-ring: 0 0 0 3px rgba(245, 166, 35, 0.15);
+    --focus-ring-danger: 0 0 0 3px rgba(232, 93, 74, 0.15);
+
+    /* Dimensi kerangka */
+    --sidebar-width: 260px;
+    --bottom-nav-height: 70px;
+}

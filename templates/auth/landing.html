@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'partials/logo.html' import pringku_logo %}
+
+{% block title %}Selamat Datang di PringKu!{% endblock %}
+
+{% block guest_content %}
+<main class="auth-page">
+  <div class="landing-box">
+    {{ pringku_logo(84) }}
+    <h1 class="landing-title">Selamat Datang di PringKu!</h1>
+    <p class="landing-desc">
+      PringKu menghubungkan makanan surplus dari kantin kampus dengan mahasiswa yang membutuhkan.
+      <strong>Hemat uang, selamatkan makanan.</strong>
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" style="width:100%; max-width:340px;">
+          {% for cat, msg in messages %}
+            <div class="alert alert-{{ 'error' if cat == 'error' else 'success' }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="landing-actions">
+      <a href="{{ url_for('auth.login_mahasiswa') }}" class="btn btn-primary btn-block">Masuk sebagai Mahasiswa</a>
+      <a href="{{ url_for('auth.login_mitra') }}" class="btn btn-secondary btn-block">Masuk sebagai Mitra Kantin</a>
+      <a href="{{ url_for('auth.login_admin') }}" class="action-link landing-admin-link">Masuk sebagai Admin</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

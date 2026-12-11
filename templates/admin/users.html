@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Kelola Pengguna — Dasbor Admin PringKu{% endblock %}
+
+{% block content %}
+<div class="admin-page-head">
+  <div class="page-intro" style="margin-bottom:0;">
+    <h2>Kelola Pengguna Sistem</h2>
+    <p>Atur akun Mahasiswa dan Mitra Kantin: tambah pengguna baru, perbarui informasi, nonaktifkan sementara, atau hapus akun.</p>
+  </div>
+  <button type="button" class="btn btn-primary" onclick="window.PringKuAdmin.openCreateUserModal()">
+    {{ icon('user-plus') }} <span>Tambah Pengguna</span>
+  </button>
+</div>
+
+<!-- Chip Filter Peran -->
+<div class="chip-bar" style="margin-bottom: 14px;" role="tablist" aria-label="Filter peran pengguna">
+  <a href="{{ url_for('admin.users', q=filters.q, status=filters.status, canteen_id=filters.canteen_id) }}" class="chip {% if not filters.role %}active{% endif %}">
+    Semua ({{ stats.total_managed_users }})
+  </a>
+  <a href="{{ url_for('admin.users', role='Mahasiswa', q=filters.q, status=filters.status) }}" class="chip {% if filters.role == 'Mahasiswa' %}active{% endif %}">
+    Mahasiswa ({{ stats.total_students }})
+  </a>
+  <a href="{{ url_for('admin.users', role='Mitra Kantin', q=filters.q, status=filters.status, canteen_id=filters.canteen_id) }}" class="chip {% if filters.role == 'Mitra Kantin' %}active{% endif %}">
+    Mitra Kantin ({{ stats.total_mitras }})
+  </a>
+</div>
+
+<!-- Bar Pencarian & Filter -->
+<form method="get" action="{{ url_for('admin.users') }}" class="filter-bar admin-filter-bar">
+  {% if filters.role %}
+    <input type="hidden" name="role" value="{{ filters.role }}">
+  {% endif %}
+  <input
+    type="search"
+    name="q"
+    value="{{ filters.q }}"
+    class="form-control admin-search-input"
+    placeholder="Cari nama, email, nomor telepon, atau kantin..."
+    aria-label="Cari pengguna"
+  >
+  <select name="status" class="filter-select" aria-label="Filter status akun">
+    <option value="">Semua Status</option>
+    <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Aktif</option>
+    <option value="inactive" {% if filters.status == 'inactive' %}selected{% endif %}>Nonaktif</option>
+  </select>
+  <select name="canteen_id" class="filter-select" aria-label="Filter lokasi kantin">
+    <option value="">Semua Kantin</option>
+    {% for c in canteens %}
+      <option value="{{ c.canteen_id }}" {% if filters.canteen_id == (c.canteen_id|string) %}selected{% endif %}>
+        {{ c.location_label }}
+      </option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-secondary btn-sm">Terapkan</button>
+  {% if filters.q or filters.role or filters.status or filters.canteen_id %}
+    <a href="{{ url_for('admin.users') }}" class="action-link" style="font-size:13px;">Reset</a>
+  {% endif %}
+</form>
+
+<div class="results-meta">
+  <span>Menampilkan <strong>{{ users|length }}</strong> pengguna sistem</span>
+</div>
+
+{% if users %}
+  <section class="card" style="padding: 0; overflow: hidden;">
+    <div class="admin-table-wrap">
+      <table class="admin-table admin-table-spacious">
+        <thead>
+          <tr>
+            <th>Pengguna</th>
+            <th>Peran</th>
+            <th>Kantin / Autentikasi</th>
+            <th>Kontak</th>
+            <th>Aktivitas</th>
+            <th>Status</th>
+            <th style="text-align:right;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr data-user-row="{{ u.user_id }}">
+              <td>
+                <div class="admin-user-cell">
+                  <span class="avatar avatar-sm">
+                    {% if u.profile_image %}
+                      <img src="{{ url_for('static', filename=u.profile_image) }}" alt="{{ u.name }}">
+                    {% else %}
+                      {{ u.name|initials }}
+                    {% endif %}
+                  </span>
+                  <div>
+                    <div class="admin-cell-title">{{ u.name }}</div>
+                    <div class="admin-cell-sub">{{ u.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge {{ u.role_badge_class }}">{{ u.role }}</span>
+              </td>
+              <td>
+                {% if u.role == 'Mitra Kantin' %}
+                  <div class="admin-cell-title">{{ u.location_label or 'Belum diatur' }}</div>
+                  <div class="admin-cell-sub">{{ u.canteen_name or 'Google' }}</div>
+                {% else %}
+                  <div class="admin-cell-title">Mahasiswa UI</div>
+                  <div class="admin-cell-sub">{{ u.auth_provider }}</div>
+                {% endif %}
+              </td>
+              <td>
+                <span class="admin-cell-sub">{{ u.phone_number or '-' }}</span>
+              </td>
+              <td>
+                {% if u.role == 'Mitra Kantin' %}
+                  <span class="admin-cell-sub">{{ u.foods_count }} menu</span>
+                {% else %}
+                  <span class="admin-cell-sub">{{ u.orders_count }} pesanan</span>
+                {% endif %}
+              </td>
+              <td>
+                <span class="badge {{ 'status-confirmed' if u.is_active else 'status-cancelled' }}">
+                  {{ 'Aktif' if u.is_active else 'Nonaktif' }}
+                </span>
+              </td>
+              <td>
+                <div class="admin-row-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-xs"
+                    onclick="window.PringKuAdmin.openEditUserModal({{ u.user_id }})"
+                    title="Ubah data pengguna"
+                  >
+                    {{ icon('edit') }} <span>Edit</span>
+                  </button>
+                  {% if u.is_active %}
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-xs"
+                      onclick='window.PringKuAdmin.toggleUserStatus({{ u.user_id }}, false, {{ u.name|tojson }})'
+                      title="Nonaktifkan akun"
+                    >
+                      {{ icon('power') }} <span>Nonaktifkan</span>
+                    </button>
+                  {% else %}
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-xs"
+                      onclick='window.PringKuAdmin.toggleUserStatus({{ u.user_id }}, true, {{ u.name|tojson }})'
+                      title="Aktifkan kembali akun"
+                    >
+                      {{ icon('check') }} <span>Aktifkan</span>
+                    </button>
+                  {% endif %}
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-xs"
+                    onclick='window.PringKuAdmin.deleteUser({{ u.user_id }}, {{ u.name|tojson }})'
+                    title="Hapus akun"
+                  >
+                    {{ icon('trash') }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% else %}
+  <div class="empty-state">
+    {{ icon('users') }}
+    <h3>Tidak ada pengguna yang cocok</h3>
+    <p>Coba ubah kata kunci pencarian atau reset filter untuk melihat seluruh pengguna sistem.</p>
+    <a href="{{ url_for('admin.users') }}" class="btn btn-primary">Reset Filter</a>
+  </div>
+{% endif %}
+
+{% include 'admin/_user_modal.html' %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

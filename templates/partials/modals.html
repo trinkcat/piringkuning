@@ -1,0 +1,208 @@
+{# ============================================================================
+   Modal Reusable PringKu:
+   1. Modal Detail Makanan & Pemesanan Cepat (FR-16)
+   2. Modal Simulasi Pembayaran QRIS 3 Menit (FR-20, §6.6)
+   3. Modal Detail Pesanan Mahasiswa (FR-23, FR-24, FR-25)
+   4. Modal Edit Menu Mitra (FR-36)
+   ============================================================================ #}
+{% from 'partials/icons.html' import icon %}
+
+<!-- 1. Modal Detail Makanan (Mahasiswa) -->
+<div class="modal-backdrop" id="foodDetailModal" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="foodModalTitle">Detail Makanan</h3>
+        <p class="modal-subtitle" id="foodModalCanteen"></p>
+      </div>
+      <button type="button" class="modal-close" aria-label="Tutup modal" onclick="window.PringKuModals.close('foodDetailModal')">&times;</button>
+    </div>
+
+    <div id="foodModalPhoto" class="food-card-media" style="border-radius: 12px; margin-bottom: 14px;">
+      {{ icon('utensils', 'food-placeholder-icon') }}
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+      <div>
+        <div id="foodModalPrice" style="font-size: 18px; font-weight: 700; color: var(--text-dark);">Rp 0</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Harga satuan</div>
+      </div>
+      <span id="foodModalStockBadge" class="badge badge-stock badge-available">Tersedia</span>
+    </div>
+
+    <div id="foodModalOrderFields">
+      <div class="form-group" style="display:flex; justify-content:space-between; align-items:center;">
+        <label class="form-label" style="margin-bottom:0;">Jumlah Porsi</label>
+        <div class="qty-control">
+          <button type="button" class="qty-btn" id="foodModalMinus" aria-label="Kurangi jumlah">−</button>
+          <span class="qty-value" id="foodModalQty">1</span>
+          <button type="button" class="qty-btn" id="foodModalPlus" aria-label="Tambah jumlah">+</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="foodModalPickupSlot">Waktu Pengambilan</label>
+        <select id="foodModalPickupSlot" class="form-control">
+          {% for slot in pickup_slots %}
+            <option value="{{ slot }}">{{ slot }} WIB</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Metode Pembayaran <span class="required-mark">*</span></label>
+        <div class="payment-options" id="foodModalPaymentOptions">
+          <button type="button" class="payment-option" data-method="QRIS">
+            {{ icon('qr') }} <span>QRIS</span>
+          </button>
+          <button type="button" class="payment-option" data-method="Tunai">
+            {{ icon('cash') }} <span>Tunai (Cash)</span>
+          </button>
+        </div>
+        <span class="form-error" id="foodModalPaymentError" style="display:none;">Silakan pilih metode pembayaran terlebih dahulu.</span>
+      </div>
+
+      <div class="qris-total-box" style="margin-bottom: 0;">
+        <span style="font-weight: 600;">Total Harga</span>
+        <span id="foodModalTotal" style="font-size: 18px; font-weight: 700; color: var(--accent-text);">Rp 0</span>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="foodModalAddCartBtn">Keranjang</button>
+        <button type="button" class="btn btn-primary" id="foodModalOrderNowBtn">Pesan Sekarang</button>
+      </div>
+    </div>
+
+    <div id="foodModalOutMessage" style="display:none; text-align:center; padding-top: 8px;">
+      <p class="form-error" style="margin-bottom: 14px;">Maaf, stok makanan ini sedang habis sehingga belum dapat dipesan.</p>
+      <button type="button" class="btn btn-secondary btn-block" onclick="window.PringKuModals.close('foodDetailModal')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Modal Simulasi Pembayaran QRIS (3 Menit) (PRD FR-20, §6.6, §17.5) -->
+<div class="modal-backdrop" id="qrisModal" role="dialog" aria-modal="true" aria-labelledby="qrisModalTitle">
+  <div class="modal-dialog modal-qris">
+    <div class="modal-header" style="justify-content:center; position:relative;">
+      <div>
+        <h3 class="modal-title" id="qrisModalTitle">Pembayaran QRIS</h3>
+        <p class="modal-subtitle">Scan kode QR dengan aplikasi e-wallet atau mobile banking.</p>
+      </div>
+    </div>
+
+    <div class="qris-box" id="qrisCodeBox">
+      <div id="qrisSvgContainer" style="width:100%; height:100%;"></div>
+      <div class="qris-expired-overlay">Waktu pembayaran habis</div>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted);">Selesaikan pembayaran dalam</p>
+    <div class="qris-timer" id="qrisTimerDisplay">03:00</div>
+
+    <div class="qris-total-box">
+      <span>Total Pembayaran</span>
+      <strong id="qrisTotalDisplay" style="font-size: 18px; color: var(--accent-text);">Rp 0</strong>
+    </div>
+
+    <div class="modal-actions" id="qrisActiveActions">
+      <button type="button" class="btn btn-secondary" id="qrisCancelBtn">Batalkan</button>
+      <button type="button" class="btn btn-primary" id="qrisCompleteBtn">Selesaikan Pembayaran</button>
+    </div>
+
+    <div class="modal-actions" id="qrisExpiredActions" style="display:none;">
+      <button type="button" class="btn btn-secondary" id="qrisCancelExpiredBtn">Batalkan</button>
+      <button type="button" class="btn btn-primary" id="qrisRegenerateBtn">Buat QRIS Baru</button>
+    </div>
+
+    <p class="qris-disclaimer">
+      Catatan: Kode QR di atas hanya contoh ilustrasi untuk simulasi MVP dan tidak menghasilkan transaksi pembayaran sungguhan.
+    </p>
+  </div>
+</div>
+
+<!-- 3. Modal Detail Pesanan Mahasiswa (PRD FR-23, FR-24, FR-25) -->
+<div class="modal-backdrop" id="orderDetailModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="orderModalTitle">Detail Pesanan</h3>
+        <p class="modal-subtitle" id="orderModalId">#TRX-0000</p>
+      </div>
+      <button type="button" class="modal-close" aria-label="Tutup modal" onclick="window.PringKuModals.close('orderDetailModal')">&times;</button>
+    </div>
+
+    <div class="detail-list">
+      <div class="detail-row">
+        <span class="detail-key">Kantin</span>
+        <span class="detail-val" id="orderModalCanteen">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Waktu Pengambilan</span>
+        <span class="detail-val" id="orderModalPickup">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Pembayaran</span>
+        <span class="detail-val" id="orderModalPayment">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Status</span>
+        <span class="detail-val" id="orderModalStatus">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Total Harga</span>
+        <span class="detail-val" id="orderModalTotal">-</span>
+      </div>
+    </div>
+
+    <div class="modal-actions" id="orderModalActions"></div>
+  </div>
+</div>
+
+<!-- 4. Modal Edit Menu Mitra (PRD FR-36) -->
+<div class="modal-backdrop" id="editMenuModal" role="dialog" aria-modal="true" aria-labelledby="editMenuTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="editMenuTitle">Edit Makanan</h3>
+      <button type="button" class="modal-close" aria-label="Tutup modal" onclick="window.PringKuModals.close('editMenuModal')">&times;</button>
+    </div>
+
+    <form id="editMenuForm" enctype="multipart/form-data">
+      <input type="hidden" id="editFoodId" name="food_id">
+      <input type="hidden" id="editRemoveImage" name="remove_image" value="0">
+
+      <div class="form-group">
+        <label class="form-label" for="editFoodName">Nama Makanan <span class="required-mark">*</span></label>
+        <input type="text" id="editFoodName" name="food_name" class="form-control" required>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="editFoodStock">Porsi Tersedia <span class="required-mark">*</span></label>
+          <input type="number" id="editFoodStock" name="stock" class="form-control" min="0" step="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editFoodPrice">Harga (Rp) <span class="required-mark">*</span></label>
+          <input type="number" id="editFoodPrice" name="price" class="form-control" min="1" step="1" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editFoodCategory">Kategori <span class="required-mark">*</span></label>
+        <select id="editFoodCategory" name="category" class="form-control" required>
+          <option value="Makanan">Makanan</option>
+          <option value="Minuman">Minuman</option>
+          <option value="Camilan">Camilan</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editFoodImage">Ganti Foto (Opsional, JPG/PNG)</label>
+        <input type="file" id="editFoodImage" name="food_image" class="form-control" accept=".jpg,.jpeg,.png">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="window.PringKuModals.close('editMenuModal')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>

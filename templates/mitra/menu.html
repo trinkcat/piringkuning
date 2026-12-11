@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/food_card.html' import food_card %}
+
+{% block title %}Menu Mitra — PringKu{% endblock %}
+
+{% block content %}
+<div class="section-header" style="margin-bottom: 10px;">
+  <div>
+    <p style="font-size:13px; color:var(--text-muted);">
+      Siap menyajikan makanan? Kelola katalog menu dan stok <strong>{{ current_user.canteen_name or 'Kantin Anda' }}</strong>.
+    </p>
+  </div>
+  <a href="{{ url_for('mitra.add_food') }}" class="btn btn-primary btn-sm">+ Tambah Makanan</a>
+</div>
+
+<!-- Pencarian Menu Mitra (FR-35) -->
+<form method="get" action="{{ url_for('mitra.menu') }}" class="topbar-search" style="margin-bottom: 18px; max-width: 340px;">
+  <span class="topbar-search-icon">{{ icon('utensils') }}</span>
+  <input
+    type="search"
+    name="q"
+    value="{{ search_query or '' }}"
+    placeholder="Cari makanan..."
+    aria-label="Cari makanan pada katalog mitra"
+  >
+</form>
+
+{% if foods %}
+  <div class="food-grid">
+    {% for food in foods %}
+      {{ food_card(food, mode='mitra') }}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    {{ icon('book') }}
+    <h3>{% if search_query %}Menu "{{ search_query }}" tidak ditemukan{% else %}Belum ada makanan di katalog{% endif %}</h3>
+    <p>Tambahkan makanan baru atau coba kata kunci pencarian lain.</p>
+    <a href="{{ url_for('mitra.add_food') }}" class="btn btn-primary">Tambah Makanan</a>
+  </div>
+{% endif %}
+{% endblock %}

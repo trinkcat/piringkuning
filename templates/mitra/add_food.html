@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Tambah Makanan — PringKu{% endblock %}
+
+{% block content %}
+<div class="form-card-narrow">
+  <form id="addFoodForm" method="post" enctype="multipart/form-data" novalidate>
+    <input type="file" id="foodImageInput" name="food_image" accept=".jpg,.jpeg,.png" style="display:none;">
+
+    <!-- Foto Makanan (FR-34) -->
+    <div class="form-group">
+      <label class="form-label">Foto Makanan</label>
+      <div class="upload-dropzone" id="foodDropzone" role="button" tabindex="0" aria-label="Pilih foto makanan">
+        {{ icon('image') }}
+        <span style="font-size:13px; font-weight:600;">Ketuk untuk menambah foto</span>
+        <span style="font-size:11px;">JPG / PNG (maks. 5 MB)</span>
+      </div>
+      <div class="upload-actions">
+        <button type="button" class="btn btn-secondary" id="uploadFoodPhotoBtn">Unggah Foto</button>
+        <button type="button" class="btn btn-danger" id="deleteFoodPhotoBtn" disabled>Hapus Foto</button>
+      </div>
+      {% if errors.get('food_image') %}
+        <span class="form-error">{{ errors.get('food_image') }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Pilih Kantin (terkunci ke kantin akun Mitra demi keamanan kepemilikan §6.1.4) -->
+    <div class="form-group">
+      <label class="form-label" for="addFoodCanteen">Pilih Kantin</label>
+      <select id="addFoodCanteen" name="canteen_id" class="form-control" disabled>
+        {% for c in canteens %}
+          <option value="{{ c.canteen_id }}" {% if c.canteen_id == current_user.canteen_id %}selected{% endif %}>
+            {{ c.canteen_name }}
+          </option>
+        {% endfor %}
+      </select>
+      <span class="form-hint">Makanan otomatis terdaftar pada kantin yang dikelola akun Mitra Anda.</span>
+    </div>
+
+    <!-- Nama Makanan -->
+    <div class="form-group">
+      <label class="form-label" for="addFoodName">Nama Makanan <span class="required-mark">*</span></label>
+      <input
+        type="text"
+        id="addFoodName"
+        name="food_name"
+        class="form-control {% if errors.get('food_name') %}is-invalid{% endif %}"
+        value="{{ form_data.food_name }}"
+        placeholder="Contoh: Nasi Ayam Bakar"
+        required
+      >
+      <span class="form-error" id="addFoodNameError">{{ errors.get('food_name', '') }}</span>
+    </div>
+
+    <!-- Porsi & Harga -->
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="addFoodStock">Porsi Tersedia <span class="required-mark">*</span></label>
+        <input
+          type="number"
+          id="addFoodStock"
+          name="stock"
+          class="form-control {% if errors.get('stock') %}is-invalid{% endif %}"
+          value="{{ form_data.stock }}"
+          min="0"
+          step="1"
+          required
+        >
+        <span class="form-error" id="addFoodStockError">{{ errors.get('stock', '') }}</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="addFoodPrice">Harga (Rp) <span class="required-mark">*</span></label>
+        <input
+          type="number"
+          id="addFoodPrice"
+          name="price"
+          class="form-control {% if errors.get('price') %}is-invalid{% endif %}"
+          value="{{ form_data.price }}"
+          min="1"
+          step="1"
+          required
+        >
+        <span class="form-error" id="addFoodPriceError">{{ errors.get('price', '') }}</span>
+      </div>
+    </div>
+
+    <!-- Kategori -->
+    <div class="form-group">
+      <label class="form-label" for="addFoodCategory">Kategori <span class="required-mark">*</span></label>
+      <select id="addFoodCategory" name="category" class="form-control {% if errors.get('category') %}is-invalid{% endif %}" required>
+        <option value="Makanan" {% if form_data.category == 'Makanan' %}selected{% endif %}>Makanan</option>
+        <option value="Minuman" {% if form_data.category == 'Minuman' %}selected{% endif %}>Minuman</option>
+        <option value="Camilan" {% if form_data.category == 'Camilan' %}selected{% endif %}>Camilan</option>
+      </select>
+      <span class="form-error">{{ errors.get('category', '') }}</span>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">Simpan</button>
+  </form>
+</div>
+{% endblock %}

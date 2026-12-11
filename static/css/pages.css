@@ -1,0 +1,1032 @@
+/* ============================================================================
+   PringKu Gaya Spesifik Halaman (Landing, Login, Dasbor, Keranjang, Pesanan, Laporan)
+   ============================================================================ */
+
+/* ---------- Landing & Login ---------- */
+
+.auth-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.landing-box {
+    max-width: 480px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.landing-title {
+    font-size: 32px;
+    color: var(--sage-dark);
+    margin: 24px 0 12px;
+}
+
+.landing-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.landing-actions {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.landing-admin-link {
+    justify-content: center;
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.login-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 8px 28px rgba(51, 40, 26, 0.06);
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.login-role-text {
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+.demo-box {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-align: left;
+}
+
+.demo-box-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* ---------- Dasbor Mahasiswa & Mitra (2 Kolom) ---------- */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--sage-dark);
+}
+
+.dashboard-student-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.dashboard-mitra-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.dashboard-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Karusel Rekomendasi Hari Ini (FR-28) */
+.carousel-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+}
+
+.carousel-stage {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.carousel-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-sage);
+    background: var(--sage-soft);
+    color: var(--sage-dark);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.carousel-btn:hover {
+    background: var(--sage-medium);
+    color: #FFFFFF;
+}
+
+.carousel-item {
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+}
+
+.carousel-photo {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.carousel-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-item-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.carousel-item-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-top: 2px;
+}
+
+.carousel-item-canteen {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Halaman Jelajahi ---------- */
+
+.page-intro {
+    margin-bottom: 16px;
+}
+
+.page-intro h2 {
+    font-size: 24px;
+    color: var(--sage-dark);
+    margin-bottom: 4px;
+}
+
+.page-intro p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.filter-select {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.results-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* ---------- Halaman Keranjang (§12.4.4 & §12.4.7) ---------- */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.6fr minmax(280px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cart-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    box-shadow: var(--shadow-card);
+}
+
+.cart-thumb {
+    width: 76px;
+    height: 76px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #FDF3D2 0%, #FBE8B4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cart-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.cart-item-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 2px 0 6px;
+}
+
+.cart-item-subtotal {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.cart-item-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.cart-remove-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.cart-remove-btn:hover {
+    color: var(--danger-text);
+}
+
+.cart-summary {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    position: sticky;
+    top: 88px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.summary-row + .summary-row {
+    border-top: 1px dashed var(--border-color);
+}
+
+.summary-total-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    margin: 16px 0;
+}
+
+.summary-total-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Pesanan Saya (Mahasiswa) ---------- */
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.student-order-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.student-order-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.student-order-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.order-id-code {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--border-color);
+    font-size: 14px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-key {
+    color: var(--text-muted);
+}
+
+.detail-val {
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: right;
+}
+
+/* ---------- Pesanan Mitra (Detail Pesanan) ---------- */
+
+.mitra-order-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+}
+
+.mitra-order-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.mitra-order-buyer {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.mitra-order-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.mitra-order-food {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-top: 8px;
+}
+
+.mitra-order-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    white-space: nowrap;
+}
+
+.order-action-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.action-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.action-box-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.action-box-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.undo-step-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.undo-step-link:hover {
+    color: var(--text-dark);
+}
+
+/* ---------- Panel Dasbor Mitra & Menu Mitra ---------- */
+
+.panel-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-list-item {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.panel-list-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.panel-list-item:first-child {
+    padding-top: 0;
+}
+
+.panel-order-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Kontrol Edit / Hapus / Stok pada Halaman Menu Mitra (PRD FR-36) */
+.mitra-menu-controls {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mitra-stock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.mitra-menu-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* ---------- Halaman Notifikasi ---------- */
+
+.notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notif-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--sage);
+    border-radius: var(--radius-card);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.notif-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--sage-soft);
+    color: var(--sage-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notif-icon-circle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.notif-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.notif-message {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.notif-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ---------- Halaman Laporan Penjualan Mitra ---------- */
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.insight-subcard {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+}
+
+.insight-sub-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.insight-sub-label svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent-text);
+}
+
+.insight-sub-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.insight-sub-tip {
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-dark);
+    line-height: 1.45;
+}
+
+.insight-arrow-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.chart-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+}
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    height: 240px;
+    padding: 24px 8px 8px;
+    margin-top: 12px;
+}
+
+.bar-col {
+    flex: 1;
+    max-width: 72px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.bar-value-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.bar-track {
+    width: 100%;
+    max-width: 44px;
+    height: 170px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.bar-fill {
+    width: 100%;
+    min-height: 4px;
+    background-color: var(--sage);
+    border: 1px solid var(--sage-deep);
+    border-radius: 6px 6px 2px 2px;
+    transition: height 0.3s ease, background-color 0.15s ease;
+}
+
+.bar-fill:hover {
+    background-color: var(--sage-deep);
+}
+
+.bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+/* ---------- Halaman Form (Profil & Tambah Makanan) ---------- */
+
+.form-card-narrow {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    max-width: 520px;
+    box-shadow: var(--shadow-card);
+}
+
+.profile-avatar-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.back-btn:hover {
+    background: var(--primary-soft);
+}
+
+/* ---------- Halaman Dasbor Admin (Manajemen Pengguna & Log Aktivitas) ---------- */
+
+.admin-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.admin-page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.admin-filter-bar {
+    align-items: stretch;
+}
+
+.admin-search-input {
+    flex: 1 1 240px;
+    min-width: 200px;
+    padding: 9px 14px;
+    background-color: #FFFFFF;
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.admin-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    padding: 12px 14px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px dashed var(--border-color);
+    vertical-align: middle;
+}
+
+.admin-table-spacious th,
+.admin-table-spacious td {
+    padding: 14px 16px;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(254, 243, 208, 0.28);
+}
+
+.admin-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.admin-cell-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.admin-cell-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.admin-row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.admin-log-mini-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.admin-log-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-log-time-col {
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-log-desc {
+    font-size: 13px;
+    color: var(--text-dark);
+    margin-top: 2px;
+    line-height: 1.45;
+    max-width: 460px;
+}
+
+.admin-mono-tag {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-dark);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 2px 7px;
+}
+
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.admin-pagination-info {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ---------- Responsivitas Spesifik Halaman (§12.4.7) ---------- */
+
+@media (max-width: 1100px) {
+    .dashboard-student-grid,
+    .dashboard-mitra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Pindahkan kartu Asisten AI & Rekomendasi ke atas daftar makanan pada layar <= 1100px */
+    .dashboard-student-aside {
+        order: -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    .insights-grid,
+    .order-action-boxes {
+        grid-template-columns: 1fr;
+    }
+
+    .student-order-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .student-order-right {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border-color);
+    }
+}
+
+@media (max-width: 480px) {
+    .cart-item {
+        grid-template-columns: 64px 1fr;
+        gap: 12px;
+    }
+
+    .cart-thumb {
+        width: 64px;
+        height: 64px;
+    }
+
+    .cart-item-controls {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border-color);
+    }
+}

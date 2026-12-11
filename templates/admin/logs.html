@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Log Aktivitas Sistem — Dasbor Admin PringKu{% endblock %}
+
+{% block content %}
+<div class="admin-page-head">
+  <div class="page-intro" style="margin-bottom:0;">
+    <h2>Log Aktivitas Sistem</h2>
+    <p>Pantau seluruh jejak aktivitas autentikasi, pengelolaan pengguna, transaksi pesanan, dan perubahan menu secara kronologis.</p>
+  </div>
+  <a
+    href="{{ url_for('admin.export_activity_logs', q=filters.q, category=filters.category, actor_role=filters.actor_role, date_from=filters.date_from, date_to=filters.date_to) }}"
+    class="btn btn-secondary"
+  >
+    {{ icon('download') }} <span>Unduh CSV</span>
+  </a>
+</div>
+
+<!-- Chip Filter Kategori -->
+<div class="chip-bar" style="margin-bottom: 14px;" role="tablist" aria-label="Filter kategori log">
+  <a
+    href="{{ url_for('admin.activity_logs', q=filters.q, actor_role=filters.actor_role, date_from=filters.date_from, date_to=filters.date_to) }}"
+    class="chip {% if not filters.category %}active{% endif %}"
+  >
+    Semua ({{ summary.total_logs }})
+  </a>
+  {% for cat_key, cat_meta in categories.items() %}
+    <a
+      href="{{ url_for('admin.activity_logs', category=cat_key, q=filters.q, actor_role=filters.actor_role, date_from=filters.date_from, date_to=filters.date_to) }}"
+      class="chip {% if filters.category == cat_key %}active{% endif %}"
+    >
+      {{ cat_meta.label }} ({{ summary.by_category.get(cat_key, 0) }})
+    </a>
+  {% endfor %}
+</div>
+
+<!-- Bar Pencarian & Filter Lanjutan -->
+<form method="get" action="{{ url_for('admin.activity_logs') }}" class="filter-bar admin-filter-bar">
+  {% if filters.category %}
+    <input type="hidden" name="category" value="{{ filters.category }}">
+  {% endif %}
+  <input
+    type="search"
+    name="q"
+    value="{{ filters.q }}"
+    class="form-control admin-search-input"
+    placeholder="Cari aktor, deskripsi, aksi, atau ID target..."
+    aria-label="Cari log aktivitas"
+  >
+  <select name="actor_role" class="filter-select" aria-label="Filter peran aktor">
+    <option value="">Semua Peran</option>
+    <option value="Mahasiswa" {% if filters.actor_role == 'Mahasiswa' %}selected{% endif %}>Mahasiswa</option>
+    <option value="Mitra Kantin" {% if filters.actor_role == 'Mitra Kantin' %}selected{% endif %}>Mitra Kantin</option>
+    <option value="Admin" {% if filters.actor_role == 'Admin' %}selected{% endif %}>Admin</option>
+    <option value="Sistem" {% if filters.actor_role == 'Sistem' %}selected{% endif %}>Sistem</option>
+  </select>
+  <input
+    type="date"
+    name="date_from"
+    value="{{ filters.date_from }}"
+    class="filter-select"
+    aria-label="Dari tanggal"
+    title="Dari tanggal"
+  >
+  <input
+    type="date"
+    name="date_to"
+    value="{{ filters.date_to }}"
+    class="filter-select"
+    aria-label="Sampai tanggal"
+    title="Sampai tanggal"
+  >
+  <button type="submit" class="btn btn-secondary btn-sm">Terapkan</button>
+  {% if filters.q or filters.category or filters.actor_role or filters.date_from or filters.date_to %}
+    <a href="{{ url_for('admin.activity_logs') }}" class="action-link" style="font-size:13px;">Reset</a>
+  {% endif %}
+</form>
+
+<div class="results-meta">
+  <span>
+    Menampilkan <strong>{{ log_data['items']|length }}</strong> dari <strong>{{ log_data.total }}</strong> catatan aktivitas
+    (Hari ini: {{ summary.logs_today }})
+  </span>
+  <span>Halaman {{ log_data.page }} / {{ log_data.total_pages }}</span>
+</div>
+
+{% if log_data['items'] %}
+  <section class="card" style="padding: 0; overflow: hidden;">
+    <div class="admin-table-wrap">
+      <table class="admin-table admin-table-spacious">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Aktor</th>
+            <th>Kategori</th>
+            <th>Aksi &amp; Deskripsi</th>
+            <th>Target / IP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in log_data['items'] %}
+            <tr>
+              <td class="admin-log-time-col">{{ log.created_at }}</td>
+              <td>
+                <div class="admin-cell-title">{{ log.actor_name }}</div>
+                <span class="badge badge-xs {% if log.actor_role == 'Mahasiswa' %}role-student{% elif log.actor_role == 'Mitra Kantin' %}role-mitra{% elif log.actor_role == 'Admin' %}role-admin{% else %}log-cat-system{% endif %}" style="margin-top:4px;">
+                  {{ log.actor_role }}
+                </span>
+              </td>
+              <td>
+                <span class="badge {{ log.category_meta.badge_class }}">{{ log.category_meta.label }}</span>
+              </td>
+              <td>
+                <div class="admin-cell-title">{{ log.action_label }}</div>
+                <div class="admin-log-desc">{{ log.description }}</div>
+              </td>
+              <td>
+                {% if log.target_id %}
+                  <div class="admin-mono-tag">{{ log.target_type or 'ref' }}:{{ log.target_id }}</div>
+                {% else %}
+                  <div class="admin-cell-sub">-</div>
+                {% endif %}
+                {% if log.ip_address %}
+                  <div class="admin-cell-sub" style="margin-top:2px;">IP: {{ log.ip_address }}</div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% if log_data.total_pages > 1 %}
+    <nav class="admin-pagination" aria-label="Navigasi halaman log">
+      {% if log_data.page > 1 %}
+        <a
+          href="{{ url_for('admin.activity_logs', page=log_data.page - 1, q=filters.q, category=filters.category, actor_role=filters.actor_role, date_from=filters.date_from, date_to=filters.date_to) }}"
+          class="btn btn-secondary btn-sm"
+        >
+          {{ icon('chevron-left') }} <span>Sebelumnya</span>
+        </a>
+      {% else %}
+        <span class="btn btn-secondary btn-sm is-disabled">{{ icon('chevron-left') }} <span>Sebelumnya</span></span>
+      {% endif %}
+
+      <span class="admin-pagination-info">Halaman {{ log_data.page }} dari {{ log_data.total_pages }}</span>
+
+      {% if log_data.page < log_data.total_pages %}
+        <a
+          href="{{ url_for('admin.activity_logs', page=log_data.page + 1, q=filters.q, category=filters.category, actor_role=filters.actor_role, date_from=filters.date_from, date_to=filters.date_to) }}"
+          class="btn btn-secondary btn-sm"
+        >
+          <span>Berikutnya</span> {{ icon('chevron-right') }}
+        </a>
+      {% else %}
+        <span class="btn btn-secondary btn-sm is-disabled"><span>Berikutnya</span> {{ icon('chevron-right') }}</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="empty-state">
+    {{ icon('activity') }}
+    <h3>Belum ada catatan aktivitas untuk filter ini</h3>
+    <p>Coba ubah rentang tanggal, kategori, atau kata kunci pencarian.</p>
+    <a href="{{ url_for('admin.activity_logs') }}" class="btn btn-primary">Lihat Semua Log</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,80 @@
+{# Komponen Kartu Makanan Reusable (PRD FR-11 & §12.4.6) #}
+{% from 'partials/icons.html' import icon %}
+
+{% macro food_card(food, mode='student') %}
+{% set is_out = food.stock <= 0 %}
+<article
+  class="food-card {% if is_out and mode == 'student' %}is-out{% endif %}"
+  data-food-id="{{ food.food_id }}"
+  {% if mode == 'student' %}
+  onclick="window.PringKuModals && window.PringKuModals.openFoodModal({{ food.food_id }})"
+  tabindex="0"
+  role="button"
+  aria-label="Lihat detail {{ food.food_name }}"
+  {% endif %}
+>
+  <div class="food-card-media">
+    {% if food.image_path %}
+      <img src="{{ url_for('static', filename=food.image_path) }}" alt="{{ food.food_name }}" loading="lazy">
+    {% else %}
+      {{ icon('utensils', 'food-placeholder-icon') }}
+    {% endif %}
+
+    {% if mode == 'student' and not is_out %}
+      <button
+        type="button"
+        class="food-cart-fab"
+        title="Tambah ke Keranjang"
+        aria-label="Tambah {{ food.food_name }} ke keranjang"
+        onclick="event.stopPropagation(); window.PringKuStudent.quickAddToCart({{ food.food_id }})"
+      >
+        {{ icon('shopping-cart') }}
+      </button>
+    {% endif %}
+  </div>
+
+  <div class="food-card-body">
+    <h3 class="food-card-name">{{ food.food_name }}</h3>
+    <div class="food-card-price">{{ food.price_formatted }}</div>
+    <div class="food-card-canteen">
+      {{ icon('map-pin') }}
+      <span>{{ food.location_label }}</span>
+    </div>
+
+    <div class="food-card-footer">
+      <span class="badge badge-stock {{ food.stock_status.css_class }}" data-stock-badge="{{ food.food_id }}">
+        {{ food.stock_status.badge_text }}
+      </span>
+    </div>
+
+    {% if mode == 'mitra' %}
+      <div class="mitra-menu-controls" onclick="event.stopPropagation()">
+        <div class="mitra-stock-row">
+          <span>Stok cepat:</span>
+          <div class="qty-control">
+            <button type="button" class="qty-btn" aria-label="Kurangi stok" onclick="window.PringKuMitra.adjustStock({{ food.food_id }}, -1)">−</button>
+            <span class="qty-value" data-stock-qty="{{ food.food_id }}">{{ food.stock }}</span>
+            <button type="button" class="qty-btn" aria-label="Tambah stok" onclick="window.PringKuMitra.adjustStock({{ food.food_id }}, 1)">+</button>
+          </div>
+        </div>
+        <div class="mitra-menu-btns">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            onclick="window.PringKuMitra.openEditMenuModal({{ food.food_id }})"
+          >
+            {{ icon('edit') }} Edit
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            onclick="window.PringKuMitra.deleteFood({{ food.food_id }}, '{{ food.food_name|e }}')"
+          >
+            {{ icon('trash') }} Hapus
+          </button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

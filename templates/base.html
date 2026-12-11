@@ -1,0 +1,270 @@
+{# ============================================================================
+   Base Layout Aplikasi PringKu (Sidebar Desktop, Topbar, Konten, Navigasi Bawah)
+   ============================================================================ #}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/logo.html' import pringku_logo %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ page_title or 'PringKu' }} — PringKu{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+</head>
+<body data-qris-timeout="{{ qris_timeout_seconds }}">
+  {% if current_user %}
+  <div class="app-shell">
+    <!-- Bilah Sisi Desktop (260px) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      {% if current_user.role == 'Admin' %}
+        {% set home_url = url_for('admin.dashboard') %}
+      {% elif current_user.role == 'Mitra Kantin' %}
+        {% set home_url = url_for('mitra.dashboard') %}
+      {% else %}
+        {% set home_url = url_for('student.dashboard') %}
+      {% endif %}
+      <a class="sidebar-logo" href="{{ home_url }}">
+        {{ pringku_logo(62) }}
+      </a>
+
+      <nav class="sidebar-nav">
+        {% if current_user.role == 'Admin' %}
+          <a href="{{ url_for('admin.dashboard') }}" class="nav-item {% if active_nav == 'beranda' %}active{% endif %}">
+            {{ icon('home') }} <span>Beranda</span>
+          </a>
+          <a href="{{ url_for('admin.users') }}" class="nav-item {% if active_nav == 'pengguna' %}active{% endif %}">
+            {{ icon('users') }} <span>Kelola Pengguna</span>
+          </a>
+          <a href="{{ url_for('admin.activity_logs') }}" class="nav-item {% if active_nav == 'logs' %}active{% endif %}">
+            {{ icon('activity') }} <span>Log Aktivitas</span>
+          </a>
+        {% elif current_user.role == 'Mahasiswa' %}
+          <a href="{{ url_for('student.dashboard') }}" class="nav-item {% if active_nav == 'beranda' %}active{% endif %}">
+            {{ icon('home') }} <span>Beranda</span>
+          </a>
+          <a href="{{ url_for('student.explore') }}" class="nav-item {% if active_nav == 'jelajahi' %}active{% endif %}">
+            {{ icon('utensils') }} <span>Jelajahi</span>
+          </a>
+          <a href="{{ url_for('student.orders') }}" class="nav-item {% if active_nav == 'pesanan' %}active{% endif %}">
+            {{ icon('shopping-bag') }} <span>Pesanan</span>
+          </a>
+          <a href="{{ url_for('student.cart') }}" class="nav-item {% if active_nav == 'keranjang' %}active{% endif %}">
+            {{ icon('shopping-cart') }} <span>Keranjang</span>
+            <span class="nav-badge" data-cart-badge style="{% if cart_count <= 0 %}display:none;{% endif %}">{{ cart_count }}</span>
+          </a>
+          <a href="{{ url_for('student.notifications') }}" class="nav-item {% if active_nav == 'notifikasi' %}active{% endif %}">
+            {{ icon('bell') }} <span>Notifikasi</span>
+            {% if unread_notif_count > 0 %}
+              <span class="nav-badge">{{ unread_notif_count }}</span>
+            {% endif %}
+          </a>
+        {% else %}
+          <a href="{{ url_for('mitra.dashboard') }}" class="nav-item {% if active_nav == 'beranda' %}active{% endif %}">
+            {{ icon('home') }} <span>Beranda</span>
+          </a>
+          <a href="{{ url_for('mitra.add_food') }}" class="nav-item {% if active_nav == 'tambah' %}active{% endif %}">
+            {{ icon('plus-square') }} <span>Tambah Makanan</span>
+          </a>
+          <a href="{{ url_for('mitra.orders') }}" class="nav-item {% if active_nav == 'pesanan' %}active{% endif %}">
+            {{ icon('clipboard') }} <span>Pesanan</span>
+          </a>
+          <a href="{{ url_for('mitra.menu') }}" class="nav-item {% if active_nav == 'menu' %}active{% endif %}">
+            {{ icon('book') }} <span>Menu</span>
+          </a>
+          <a href="{{ url_for('mitra.reports') }}" class="nav-item {% if active_nav == 'laporan' %}active{% endif %}">
+            {{ icon('chart') }} <span>Laporan</span>
+          </a>
+        {% endif %}
+      </nav>
+
+      {% if global_impact %}
+      <section class="impact-box" aria-label="Ringkasan dampak Hemat Makanan">
+        <div class="impact-box-header">
+          {{ icon('leaf') }} <span>HEMAT MAKANAN</span>
+        </div>
+        <div class="impact-metrics">
+          <div class="impact-metric">
+            <span class="impact-value" data-impact-portions>{{ global_impact.portions_formatted }}</span>
+            <span class="impact-label">Porsi<br>Diselamatkan</span>
+          </div>
+          <div class="impact-metric">
+            <span class="impact-value impact-value-co2" data-impact-co2>{{ global_impact.co2_formatted }}</span>
+            <span class="impact-label">Estimasi CO₂<br>Berkurang</span>
+          </div>
+        </div>
+        <p class="impact-quote">"Makanan enak harus dinikmati, bukan dibuang."</p>
+        <p class="impact-note">{{ global_impact.co2_formula_note }}</p>
+      </section>
+      {% endif %}
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left {% if not show_search %}topbar-left-title-only{% endif %}">
+          {% if show_search %}
+            <form class="topbar-search" action="{{ search_action }}" method="get" role="search">
+              <span class="topbar-search-icon">{{ icon('users' if current_user.role == 'Admin' else 'utensils') }}</span>
+              <input
+                type="search"
+                name="q"
+                value="{{ search_query or '' }}"
+                placeholder="{{ search_placeholder or 'Cari makanan atau kantin...' }}"
+                aria-label="{{ search_placeholder or 'Cari makanan atau kantin' }}"
+              >
+            </form>
+          {% elif page_title %}
+            <h2 class="topbar-page-title">{{ page_title }}</h2>
+          {% endif %}
+        </div>
+
+        <div class="topbar-right">
+          <a href="{{ url_for('profile.edit_profile') }}" class="profile-trigger" title="Ubah Profil">
+            <span class="avatar">
+              {% if current_user.profile_image %}
+                <img src="{{ url_for('static', filename=current_user.profile_image) }}" alt="{{ current_user.name }}">
+              {% else %}
+                {{ current_user.name|initials }}
+              {% endif %}
+            </span>
+            <span class="profile-info">
+              <span class="profile-name">{{ current_user.name }}</span>
+              <span class="profile-sub">
+                {% if current_user.role == 'Admin' %}
+                  Administrator
+                {% elif current_user.role == 'Mitra Kantin' %}
+                  Kantin {{ current_user.location_label or 'UI' }}
+                {% else %}
+                  Mahasiswa
+                {% endif %}
+              </span>
+            </span>
+          </a>
+
+          {% if current_user.role != 'Admin' %}
+          <a
+            href="{{ url_for('mitra.notifications') if current_user.role == 'Mitra Kantin' else url_for('student.notifications') }}"
+            class="topbar-icon-btn"
+            aria-label="Notifikasi"
+            title="Notifikasi"
+          >
+            {{ icon('bell') }}
+            {% if unread_notif_count > 0 %}<span class="notif-dot"></span>{% endif %}
+          </a>
+          {% endif %}
+
+          <form action="{{ url_for('auth.logout') }}" method="post" style="margin:0;">
+            <button type="submit" class="btn btn-secondary btn-sm">Keluar</button>
+          </form>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack">
+              {% for cat, msg in messages %}
+                <div class="alert alert-{{ 'error' if cat == 'error' else 'success' }}" role="status">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Seluler (<= 768px) (PRD §12.4.6 & §12.4.7) -->
+  {% if current_user.role == 'Admin' %}
+    {% set bottom_cols = 'cols-3' %}
+  {% elif current_user.role == 'Mahasiswa' %}
+    {% set bottom_cols = 'cols-4' %}
+  {% else %}
+    {% set bottom_cols = 'cols-5' %}
+  {% endif %}
+  <nav
+    class="bottom-nav {{ bottom_cols }}"
+    aria-label="Navigasi seluler"
+  >
+    {% if current_user.role == 'Admin' %}
+      <a href="{{ url_for('admin.dashboard') }}" class="bottom-nav-item {% if active_nav == 'beranda' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('home') }}</span>
+        <span>Beranda</span>
+      </a>
+      <a href="{{ url_for('admin.users') }}" class="bottom-nav-item {% if active_nav == 'pengguna' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('users') }}</span>
+        <span>Pengguna</span>
+      </a>
+      <a href="{{ url_for('admin.activity_logs') }}" class="bottom-nav-item {% if active_nav == 'logs' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('activity') }}</span>
+        <span>Log</span>
+      </a>
+    {% elif current_user.role == 'Mahasiswa' %}
+      <a href="{{ url_for('student.dashboard') }}" class="bottom-nav-item {% if active_nav == 'beranda' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('home') }}</span>
+        <span>Beranda</span>
+      </a>
+      <a href="{{ url_for('student.explore') }}" class="bottom-nav-item {% if active_nav == 'jelajahi' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('utensils') }}</span>
+        <span>Jelajahi</span>
+      </a>
+      <a href="{{ url_for('student.orders') }}" class="bottom-nav-item {% if active_nav == 'pesanan' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('shopping-bag') }}</span>
+        <span>Pesanan</span>
+      </a>
+      <a href="{{ url_for('student.cart') }}" class="bottom-nav-item {% if active_nav == 'keranjang' %}active{% endif %}">
+        <span class="bottom-nav-icon">
+          {{ icon('shopping-cart') }}
+          <span class="bottom-nav-badge" data-cart-badge style="{% if cart_count <= 0 %}display:none;{% endif %}">{{ cart_count }}</span>
+        </span>
+        <span>Keranjang</span>
+      </a>
+    {% else %}
+      <a href="{{ url_for('mitra.dashboard') }}" class="bottom-nav-item {% if active_nav == 'beranda' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('home') }}</span>
+        <span>Beranda</span>
+      </a>
+      <a href="{{ url_for('mitra.add_food') }}" class="bottom-nav-item {% if active_nav == 'tambah' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('plus-square') }}</span>
+        <span>Tambah</span>
+      </a>
+      <a href="{{ url_for('mitra.orders') }}" class="bottom-nav-item {% if active_nav == 'pesanan' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('clipboard') }}</span>
+        <span>Pesanan</span>
+      </a>
+      <a href="{{ url_for('mitra.menu') }}" class="bottom-nav-item {% if active_nav == 'menu' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('book') }}</span>
+        <span>Menu</span>
+      </a>
+      <a href="{{ url_for('mitra.reports') }}" class="bottom-nav-item {% if active_nav == 'laporan' %}active{% endif %}">
+        <span class="bottom-nav-icon">{{ icon('chart') }}</span>
+        <span>Laporan</span>
+      </a>
+    {% endif %}
+  </nav>
+
+  {% include 'partials/modals.html' %}
+  {% else %}
+    {% block guest_content %}{% endblock %}
+  {% endif %}
+
+  <!-- Toast Notifikasi Global -->
+  <div id="globalToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modals.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/student.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/mitra.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/forms.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

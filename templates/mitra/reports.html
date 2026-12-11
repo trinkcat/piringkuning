@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Laporan Penjualan — PringKu{% endblock %}
+
+{% block content %}
+<div class="dashboard-stack" id="mitraReportsPage">
+  <!-- Wawasan AI (Contoh) sesuai FR-43 & §16.14 -->
+  <section class="ai-card">
+    <span class="ai-pill">{{ icon('sparkles') }} {{ report.insights.badge_label }}</span>
+    <h3 class="ai-title">Pelacak Laporan Penjualan</h3>
+
+    <div class="insights-grid">
+      <div class="insight-subcard">
+        <div class="insight-sub-label">{{ icon('trophy') }} <span>Terlaris periode ini</span></div>
+        <div class="insight-sub-value" id="insightTopMenu">{{ report.insights.top_menu_value }}</div>
+        <div class="insight-sub-tip">
+          <span class="insight-arrow-dot">&rarr;</span>
+          <span id="insightTopTip">{{ report.insights.top_menu_suggestion }}</span>
+        </div>
+      </div>
+
+      <div class="insight-subcard">
+        <div class="insight-sub-label">{{ icon('timer') }} <span>Rata-rata waktu tunggu</span></div>
+        <div class="insight-sub-value" id="insightWaitTime">{{ report.insights.wait_time_value }}</div>
+        <div class="insight-sub-tip">
+          <span class="insight-arrow-dot">&rarr;</span>
+          <span id="insightWaitTip">{{ report.insights.wait_time_suggestion }}</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="ai-disclaimer">{{ report.insights.disclaimer }}</p>
+  </section>
+
+  <!-- 4 Kartu Ringkasan Penjualan 2x2 (Hanya Pesanan Completed, PRD FR-41 & §6.8) -->
+  <section class="stats-grid-2x2" aria-label="Ringkasan penjualan">
+    <div class="stat-card">
+      <div class="stat-value" id="reportTotalSales">{{ report.total_sales_formatted }}</div>
+      <div class="stat-label">Total Penjualan</div>
+      <div class="stat-sub" data-report-period-label>{{ report.period_label }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="reportTotalOrders">{{ report.total_orders }}</div>
+      <div class="stat-label">Total Pesanan</div>
+      <div class="stat-sub" data-report-period-label>{{ report.period_label }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="reportAvgOrder">{{ report.average_order_formatted }}</div>
+      <div class="stat-label">Rata-rata per Pesanan</div>
+      <div class="stat-sub">Total penjualan / pesanan selesai</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="reportPortionsSaved">{{ report.portions_saved }} porsi</div>
+      <div class="stat-label">Makanan Diselamatkan</div>
+      <div class="stat-sub">Total porsi pada pesanan selesai</div>
+    </div>
+  </section>
+
+  <!-- Visualisasi Grafik Penjualan 7 Hari / 30 Hari (PRD FR-42) -->
+  <section class="chart-card">
+    <div class="section-header">
+      <h3 class="section-title">Visualisasi Penjualan</h3>
+      <select id="reportPeriodSelect" class="filter-select" aria-label="Pilih periode grafik penjualan">
+        <option value="7" {% if report.period_days == 7 %}selected{% endif %}>7 Hari</option>
+        <option value="30" {% if report.period_days == 30 %}selected{% endif %}>30 Hari</option>
+      </select>
+    </div>
+
+    <div class="bar-chart" id="salesBarChart" role="img" aria-label="Grafik batang penjualan">
+      {% for pt in report.chart_points %}
+        <div class="bar-col" title="{{ pt.full_label }}: {{ pt.formatted }}">
+          <span class="bar-value-tag">{{ pt.formatted if pt.value > 0 else 'Rp 0' }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="height: {{ pt.height_pct if pt.height_pct > 0 else 2 }}%;"></div>
+          </div>
+          <span class="bar-label">{{ pt.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

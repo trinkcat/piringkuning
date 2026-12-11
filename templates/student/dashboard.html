@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/food_card.html' import food_card %}
+
+{% block title %}Beranda Mahasiswa — PringKu{% endblock %}
+
+{% block content %}
+<!-- Hero Banner (FR-09) -->
+<section class="hero-card">
+  <div>
+    <h1 class="hero-title">Halo, {{ current_user.name }}!</h1>
+    <p class="hero-desc">
+      Temukan makanan surplus berkualitas dari kantin Universitas Indonesia dengan harga terjangkau!
+    </p>
+    <div style="display:flex; gap:16px; margin-top:14px; flex-wrap:wrap; font-size:13px;">
+      <span class="badge badge-available">{{ stats.available_foods_count }} makanan tersedia</span>
+      <span class="badge status-waiting">{{ stats.total_orders_count }} pesanan saya</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 180 90" width="170" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="48" r="34" fill="#FEF3D0" stroke="#F4D47C" stroke-width="2"/>
+      <circle cx="90" cy="48" r="24" fill="#FFFFFF" stroke="#F0E5D0" stroke-width="1.5"/>
+      <ellipse cx="84" cy="48" rx="11" ry="8" fill="#F5A623" opacity="0.85"/>
+      <circle cx="99" cy="42" r="7" fill="#7FAF7C"/>
+      <circle cx="97" cy="55" r="5" fill="#E85D4A" opacity="0.8"/>
+      <path d="M38 28V50M34 28V38C34 40 36 42 38 42C40 42 42 40 42 38V28" stroke="#4E7A4C" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M142 28V64M142 28C146 28 148 32 148 38V44H142" stroke="#4E7A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Tab Kategori (FR-10) -->
+<div class="chip-bar" style="margin-top: 18px;" role="tablist" aria-label="Kategori makanan">
+  {% for cat in ['Semua', 'Makanan', 'Minuman', 'Camilan'] %}
+    <a
+      href="{{ url_for('student.dashboard', category=cat) }}"
+      class="chip {% if active_category == cat %}active{% endif %}"
+      role="tab"
+      aria-selected="{{ 'true' if active_category == cat else 'false' }}"
+    >
+      {{ cat }}
+    </a>
+  {% endfor %}
+</div>
+
+<!-- Grid Dasbor 2 Kolom: Kiri Katalog, Kanan Asisten AI & Karusel -->
+<div class="dashboard-student-grid">
+  <div>
+    <div class="section-header">
+      <h2 class="section-title">Makanan Tersedia</h2>
+      <a href="{{ url_for('student.explore') }}" class="action-link">
+        Lihat Semua {{ icon('arrow-right') }}
+      </a>
+    </div>
+
+    {% if foods %}
+      <div class="food-grid food-grid-2col">
+        {% for food in foods %}
+          {{ food_card(food, mode='student') }}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        {{ icon('utensils') }}
+        <h3>Belum ada makanan di kategori ini</h3>
+        <p>Coba pilih kategori lain atau jelajahi seluruh katalog kantin UI.</p>
+        <a href="{{ url_for('student.explore') }}" class="btn btn-primary">Jelajahi Makanan</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Kolom Kanan (pindah ke atas di layar <= 1100px per §12.4.7) -->
+  <aside class="dashboard-stack dashboard-student-aside">
+    <!-- Komponen Asisten AI / Rekomendasi Pintar (FR-27 & §16.14) -->
+    <section class="ai-card">
+      <span class="ai-pill">{{ icon('sparkles') }} Asisten AI · Contoh</span>
+      <h3 class="ai-title">Rekomendasi Pintar</h3>
+      <p class="ai-text">{{ recommendation.message }}</p>
+      <p class="ai-disclaimer">Rekomendasi sederhana berbasis popularitas &amp; riwayat, bukan model AI sungguhan.</p>
+    </section>
+
+    <!-- Karusel Rekomendasi Hari Ini (FR-28) -->
+    <section class="carousel-card" id="todayCarousel" data-items='{{ recommendation.carousel_items|tojson }}'>
+      <h3 class="section-title">Rekomendasi Hari Ini</h3>
+
+      {% if recommendation.carousel_items %}
+        {% set first_item = recommendation.carousel_items[0] %}
+        <div class="carousel-stage">
+          <button type="button" class="carousel-btn" id="carouselPrevBtn" aria-label="Rekomendasi sebelumnya">
+            {{ icon('chevron-left') }}
+          </button>
+
+          <div class="carousel-item" id="carouselSlide" tabindex="0" role="button" data-food-id="{{ first_item.food_id }}">
+            <div class="carousel-photo" id="carouselPhoto">
+              {% if first_item.image_path %}
+                <img src="{{ url_for('static', filename=first_item.image_path) }}" alt="{{ first_item.food_name }}">
+              {% else %}
+                {{ icon('utensils', 'food-placeholder-icon') }}
+              {% endif %}
+            </div>
+            <div class="carousel-item-name" id="carouselName">{{ first_item.food_name }}</div>
+            <div class="carousel-item-price" id="carouselPrice">{{ first_item.price_formatted }}</div>
+            <div class="carousel-item-canteen" id="carouselCanteen">{{ first_item.location_label }}</div>
+          </div>
+
+          <button type="button" class="carousel-btn" id="carouselNextBtn" aria-label="Rekomendasi berikutnya">
+            {{ icon('chevron-right') }}
+          </button>
+        </div>
+      {% else %}
+        <p style="font-size:13px; color:var(--text-muted); margin-top:10px;">Belum ada rekomendasi tersedia hari ini.</p>
+      {% endif %}
+    </section>
+
+    <!-- Ringkasan Cepat Mahasiswa (FR-09) -->
+    <section class="stats-grid-2x2">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.available_foods_count }}</div>
+        <div class="stat-label">Makanan Tersedia</div>
+        <div class="stat-sub">Di kantin UI</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.active_orders_count }}</div>
+        <div class="stat-label">Sedang Diproses</div>
+        <div class="stat-sub">Dari {{ stats.total_orders_count }} pesanan</div>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

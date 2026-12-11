@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+instance/
+.env
+.DS_Store
+static/uploads/foods/*
+static/uploads/profiles/*
+!static/uploads/foods/.gitkeep
+!static/uploads/profiles/.gitkeep

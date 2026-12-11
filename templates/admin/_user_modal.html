@@ -1,0 +1,60 @@
+{# ============================================================================
+   Modal Tambah / Edit Pengguna Sistem (Mahasiswa & Mitra Kantin) — Dasbor Admin
+   ============================================================================ #}
+<div class="modal-backdrop" id="adminUserModal" role="dialog" aria-modal="true" aria-labelledby="adminUserModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="adminUserModalTitle">Tambah Pengguna</h3>
+        <p class="modal-subtitle" id="adminUserModalSubtitle">Tambahkan akun Mahasiswa atau Mitra Kantin baru.</p>
+      </div>
+      <button type="button" class="modal-close" aria-label="Tutup modal" onclick="window.PringKuModals.close('adminUserModal')">&times;</button>
+    </div>
+
+    <form id="adminUserForm" novalidate>
+      <input type="hidden" id="adminUserId" name="user_id" value="">
+
+      <div class="form-group">
+        <label class="form-label" for="adminUserName">Nama Lengkap / Nama Mitra <span class="required-mark">*</span></label>
+        <input type="text" id="adminUserName" name="name" class="form-control" placeholder="Contoh: Budi Santoso atau Warung Mbak Yanti" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="adminUserEmail">Email <span class="required-mark">*</span></label>
+        <input type="email" id="adminUserEmail" name="email" class="form-control" placeholder="nama@ui.ac.id atau mitra@gmail.com" required>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="adminUserRole">Peran <span class="required-mark">*</span></label>
+          <select id="adminUserRole" name="role" class="form-control" required>
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Mitra Kantin">Mitra Kantin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminUserPhone">Nomor Telepon <span class="required-mark">*</span></label>
+          <input type="tel" id="adminUserPhone" name="phone_number" class="form-control" placeholder="081234567890" required>
+        </div>
+      </div>
+
+      <div class="form-group" id="adminUserCanteenGroup" style="display:none;">
+        <label class="form-label" for="adminUserCanteen">Lokasi Kantin <span class="required-mark">*</span></label>
+        <select id="adminUserCanteen" name="canteen_id" class="form-control">
+          <option value="">— Pilih Lokasi Kantin UI —</option>
+          {% for c in canteens %}
+            <option value="{{ c.canteen_id }}">{{ c.canteen_name }} ({{ c.location_label }})</option>
+          {% endfor %}
+        </select>
+        <span class="form-hint">Wajib diisi untuk akun Mitra Kantin agar katalog dan pesanan terhubung ke kantin terkait.</span>
+      </div>
+
+      <div id="adminUserFormError" class="alert alert-error" style="display:none; margin-bottom: 12px;"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="window.PringKuModals.close('adminUserModal')">Batal</button>
+        <button type="submit" class="btn btn-primary" id="adminUserSubmitBtn">Simpan Pengguna</button>
+      </div>
+    </form>
+  </div>
+</div>

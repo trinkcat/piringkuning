@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Pesanan Saya — PringKu{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <h2>Pesanan Saya</h2>
+  <p>Pantau pesananmu dan ambil makananmu di kantin kampus.</p>
+</div>
+
+<!-- Tab Penyaringan Mahasiswa (FR-22) -->
+<div class="chip-bar" role="tablist" aria-label="Filter status pesanan">
+  <a href="{{ url_for('student.orders', tab='all') }}" class="chip {% if active_tab == 'all' %}active{% endif %}">Semua Pesanan</a>
+  <a href="{{ url_for('student.orders', tab='pickup') }}" class="chip {% if active_tab == 'pickup' %}active{% endif %}">Untuk Diambil</a>
+  <a href="{{ url_for('student.orders', tab='completed') }}" class="chip {% if active_tab == 'completed' %}active{% endif %}">Selesai</a>
+  <a href="{{ url_for('student.orders', tab='cancelled') }}" class="chip {% if active_tab == 'cancelled' %}active{% endif %}">Dibatalkan</a>
+</div>
+
+{% if orders %}
+  <div class="order-list">
+    {% for order in orders %}
+      <article class="student-order-card">
+        <div class="student-order-left">
+          <div class="cart-thumb" style="width:64px; height:64px; flex-shrink:0;">
+            {% if order.food_image %}
+              <img src="{{ url_for('static', filename=order.food_image) }}" alt="{{ order.food_name_snapshot }}">
+            {% else %}
+              {{ icon('utensils', 'food-placeholder-icon') }}
+            {% endif %}
+          </div>
+          <div>
+            <h3 style="font-size:15px; color:var(--text-dark);">{{ order.food_name_snapshot }} ({{ order.quantity }}x)</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">Kantin - {{ order.location_label }}</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+              Ambil {{ order.pickup_slot }} WIB · {{ order.total_price_formatted }}
+            </p>
+          </div>
+        </div>
+
+        <div class="student-order-right">
+          <span class="badge {{ order.status_meta.badge_class }}">{{ order.student_group_label }}</span>
+          <span class="order-id-code">#{{ order.order_id }}</span>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            onclick="window.PringKuModals.openOrderModal('{{ order.order_id }}')"
+          >
+            Lihat Detail
+          </button>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state" style="margin-top: 16px;">
+    {{ icon('shopping-bag') }}
+    <h3>Belum ada pesanan</h3>
+    <p>Pesanan yang kamu buat akan tampil di sini agar mudah dipantau sampai waktu pengambilan.</p>
+    <a href="{{ url_for('student.explore') }}" class="btn btn-primary">Jelajahi Makanan</a>
+  </div>
+{% endif %}
+{% endblock %}

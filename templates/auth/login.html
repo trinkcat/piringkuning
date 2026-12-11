@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from 'partials/logo.html' import pringku_logo %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Masuk sebagai {{ role_label }} — PringKu{% endblock %}
+
+{% block guest_content %}
+<main class="auth-page">
+  <div class="login-card">
+    {{ pringku_logo(68) }}
+    <p class="login-role-text">Masuk sebagai <strong>{{ role_label }}</strong></p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" style="width:100%; margin-bottom:0;">
+          {% for cat, msg in messages %}
+            <div class="alert alert-{{ 'error' if cat == 'error' else 'success' }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" style="width:100%; display:flex; flex-direction:column; gap:12px;">
+      {% if demo_mode and demo_accounts %}
+        <div class="demo-box">
+          <label class="demo-box-label" for="demoAccountSelect">Mode Demo Lokal · Pilih Akun Pengujian</label>
+          <select id="demoAccountSelect" name="user_id" class="form-control">
+            {% for acc in demo_accounts %}
+              <option value="{{ acc.user_id }}">
+                {{ acc.name }}{% if acc.location_label %} ({{ acc.location_label }}){% endif %}{% if acc.is_active is defined and not acc.is_active %} [Nonaktif]{% endif %}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary btn-block">
+        Login dengan {{ provider_label }}
+      </button>
+    </form>
+
+    {% if demo_mode %}
+      <p class="form-hint" style="margin-top:0;">
+        Mode demo aktif untuk pengujian lokal. Di produksi, tombol ini terhubung ke {{ provider_label }} nyata.
+      </p>
+    {% endif %}
+
+    <a href="{{ url_for('auth.landing') }}" class="action-link" style="font-size:13px;">
+      {{ icon('arrow-left') }} Kembali pilih peran
+    </a>
+  </div>
+</main>
+{% endblock %}

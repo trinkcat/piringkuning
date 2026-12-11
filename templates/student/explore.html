@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/food_card.html' import food_card %}
+
+{% block title %}Jelajahi Makanan — PringKu{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <h2>Jelajahi Makanan</h2>
+  <p>Klik makanan untuk melihat detail dan memesan!</p>
+</div>
+
+<!-- Penyaringan & Pengurutan (FR-14, FR-15) -->
+<form id="exploreFilterForm" method="get" action="{{ url_for('student.explore') }}" class="filter-bar">
+  {% if filters.q %}
+    <input type="hidden" name="q" value="{{ filters.q }}">
+  {% endif %}
+
+  <select name="category" class="filter-select" aria-label="Filter jenis makanan" onchange="this.form.submit()">
+    <option value="" {% if not filters.category %}selected{% endif %}>Jenis Makanan</option>
+    <option value="Makanan Berat" {% if filters.category in ('Makanan', 'Makanan Berat') %}selected{% endif %}>Makanan Berat</option>
+    <option value="Minuman" {% if filters.category == 'Minuman' %}selected{% endif %}>Minuman</option>
+    <option value="Camilan" {% if filters.category == 'Camilan' %}selected{% endif %}>Camilan</option>
+  </select>
+
+  <select name="canteen_id" class="filter-select" aria-label="Filter kantin" onchange="this.form.submit()">
+    <option value="" {% if not filters.canteen_id %}selected{% endif %}>Semua Kantin</option>
+    {% for c in canteens %}
+      <option value="{{ c.canteen_id }}" {% if filters.canteen_id == (c.canteen_id|string) %}selected{% endif %}>
+        {{ c.canteen_name }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <select name="price_range" class="filter-select" aria-label="Filter rentang harga" onchange="this.form.submit()">
+    <option value="" {% if not filters.price_range %}selected{% endif %}>Rentang Harga</option>
+    <option value="under_5k" {% if filters.price_range == 'under_5k' %}selected{% endif %}>Di bawah Rp 5.000</option>
+    <option value="5k_10k" {% if filters.price_range == '5k_10k' %}selected{% endif %}>Rp 5.000 - Rp 9.999</option>
+    <option value="10k_20k" {% if filters.price_range == '10k_20k' %}selected{% endif %}>Rp 10.000 - Rp 20.000</option>
+    <option value="above_20k" {% if filters.price_range == 'above_20k' %}selected{% endif %}>Di atas Rp 20.000</option>
+  </select>
+
+  <select name="availability" class="filter-select" aria-label="Filter ketersediaan" onchange="this.form.submit()">
+    <option value="" {% if not filters.availability %}selected{% endif %}>Ketersediaan</option>
+    <option value="Tersedia" {% if filters.availability == 'Tersedia' %}selected{% endif %}>Tersedia</option>
+    <option value="Stok Terbatas" {% if filters.availability == 'Stok Terbatas' %}selected{% endif %}>Stok Terbatas</option>
+    <option value="Habis" {% if filters.availability == 'Habis' %}selected{% endif %}>Habis</option>
+  </select>
+
+  <select name="sort_by" class="filter-select" aria-label="Urutkan makanan" onchange="this.form.submit()">
+    <option value="recommended" {% if filters.sort_by == 'recommended' %}selected{% endif %}>Urutkan: Rekomendasi</option>
+    <option value="price_asc" {% if filters.sort_by == 'price_asc' %}selected{% endif %}>Harga: Rendah - Tinggi</option>
+    <option value="price_desc" {% if filters.sort_by == 'price_desc' %}selected{% endif %}>Harga: Tinggi - Rendah</option>
+    <option value="name_asc" {% if filters.sort_by == 'name_asc' %}selected{% endif %}>Nama: A - Z</option>
+  </select>
+
+  {% if filters.q or filters.category or filters.canteen_id or filters.price_range or filters.availability or filters.sort_by != 'recommended' %}
+    <a href="{{ url_for('student.explore') }}" class="btn btn-secondary btn-sm">Reset Filter</a>
+  {% endif %}
+</form>
+
+<div class="results-meta">
+  <span>
+    Menampilkan <strong>{{ foods|length }}</strong> makanan
+    {% if filters.q %}untuk kata kunci "<strong>{{ filters.q }}</strong>"{% endif %}
+  </span>
+</div>
+
+{% if foods %}
+  <div class="food-grid">
+    {% for food in foods %}
+      {{ food_card(food, mode='student') }}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    {{ icon('utensils') }}
+    <h3>Makanan tidak ditemukan</h3>
+    <p>Tidak ada makanan yang cocok dengan kata kunci atau filter yang dipilih. Coba ubah atau reset filter.</p>
+    <a href="{{ url_for('student.explore') }}" class="btn btn-primary">Lihat Semua Makanan</a>
+  </div>
+{% endif %}
+{% endblock %}

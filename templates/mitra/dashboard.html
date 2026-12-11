@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/food_card.html' import food_card %}
+
+{% block title %}Dasbor Mitra Kantin — PringKu{% endblock %}
+
+{% block content %}
+<div class="dashboard-mitra-grid">
+  <!-- Kolom Kiri (2fr) -->
+  <div class="dashboard-stack">
+    <!-- Hero Mitra (FR-30) -->
+    <section class="hero-card">
+      <div>
+        <h1 class="hero-title">Halo, {{ current_user.name }}!</h1>
+        <p class="hero-desc">
+          Makanan enak tidak harus terbuang sia-sia. Bagikan makanan surplusmu dari
+          <strong>{{ current_user.canteen_name or 'Kantin UI' }}</strong> dan ubah menjadi keuntungan bersama PringKu.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4 Kartu Statistik 2x2 (FR-31, FR-32, FR-33) -->
+    <section class="stats-grid-2x2" aria-label="Ringkasan aktivitas kantin">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.active_foods }}</div>
+        <div class="stat-label">Total Makanan Aktif</div>
+        <div class="stat-sub">Stok lebih dari 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.new_orders_today }}</div>
+        <div class="stat-label">Pesanan Baru</div>
+        <div class="stat-sub">Menunggu hari ini</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.sales_today_formatted }}</div>
+        <div class="stat-label">Total Penjualan Hari Ini</div>
+        <div class="stat-sub">Pesanan selesai hari ini</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.portions_saved_today }}</div>
+        <div class="stat-label">Makanan Diselamatkan</div>
+        <div class="stat-sub">Porsi selesai hari ini</div>
+      </div>
+    </section>
+
+    <!-- Makanan Tersedia -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Makanan Tersedia</h2>
+        <a href="{{ url_for('mitra.add_food') }}" class="action-link">Tambah Baru +</a>
+      </div>
+
+      {% if foods %}
+        <div class="food-grid food-grid-2col">
+          {% for food in foods %}
+            {{ food_card(food, mode='mitra') }}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          {{ icon('utensils') }}
+          <h3>Belum ada menu terdaftar</h3>
+          <p>Tambahkan makanan surplus pertama Anda agar mahasiswa dapat memesan.</p>
+          <a href="{{ url_for('mitra.add_food') }}" class="btn btn-primary">Tambah Makanan</a>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Kolom Kanan (1fr): Notifikasi & Pesanan Terbaru -->
+  <aside class="dashboard-stack">
+    <section class="card">
+      <div class="section-header">
+        <h3 class="section-title">Notifikasi</h3>
+        <a href="{{ url_for('mitra.notifications') }}" class="action-link" style="font-size:12px;">Lihat semua</a>
+      </div>
+
+      {% if recent_notifications %}
+        <div class="panel-list">
+          {% for n in recent_notifications %}
+            <div class="panel-list-item">
+              <div style="font-size:13px; font-weight:700; color:var(--text-dark);">{{ n.title }}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">{{ n.message }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="font-size:13px; color:var(--text-muted);">Belum ada notifikasi baru.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h3 class="section-title">Pesanan Terbaru</h3>
+        <a href="{{ url_for('mitra.orders') }}" class="action-link" style="font-size:12px;">Kelola</a>
+      </div>
+
+      {% if recent_orders %}
+        <div class="panel-list">
+          {% for o in recent_orders %}
+            <a href="{{ url_for('mitra.orders') }}" class="panel-list-item panel-order-row">
+              <div>
+                <div style="font-size:13px; font-weight:700; color:var(--text-dark);">{{ o.buyer_name }}</div>
+                <div style="font-size:12px; color:var(--text-muted);">{{ o.food_name_snapshot }} ({{ o.quantity }}x)</div>
+              </div>
+              <span class="badge {{ o.status_meta.badge_class }}">{{ o.status_meta.short_label }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="font-size:13px; color:var(--text-muted);">Belum ada pesanan masuk.</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

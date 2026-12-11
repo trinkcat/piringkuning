@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Detail Pesanan — PringKu{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <h2>Detail Pesanan</h2>
+  <p>Tekan tombol di setiap pesanan untuk lanjut ke langkah berikutnya.</p>
+</div>
+
+<!-- Penyaringan Status Mitra (FR-38) -->
+{% set tabs = [
+  ('all', 'Semua'),
+  ('Waiting', 'Menunggu'),
+  ('Confirmed', 'Dikonfirmasi'),
+  ('Preparing', 'Disiapkan'),
+  ('Ready', 'Siap'),
+  ('Completed', 'Selesai'),
+  ('Cancelled', 'Dibatalkan')
+] %}
+<div class="chip-bar" role="tablist" aria-label="Filter status pesanan mitra">
+  {% for key, label in tabs %}
+    <a href="{{ url_for('mitra.orders', status=key) }}" class="chip {% if active_status == key %}active{% endif %}">
+      {{ label }}
+    </a>
+  {% endfor %}
+</div>
+
+{% if orders %}
+  <div class="order-list">
+    {% for o in orders %}
+      {% set meta = o.status_meta %}
+      <article class="mitra-order-card" data-order-card="{{ o.order_id }}">
+        <div class="mitra-order-head">
+          <div>
+            <div class="mitra-order-buyer">{{ o.buyer_name }}</div>
+            <div class="mitra-order-meta">#{{ o.order_id }} · Ambil {{ o.pickup_slot }} WIB</div>
+            <div class="mitra-order-food">{{ o.food_name_snapshot }} ({{ o.quantity }}x)</div>
+          </div>
+          <div class="mitra-order-price">{{ o.total_price_formatted }}</div>
+        </div>
+
+        <!-- Indikator 4 Tahapan (FR-37 & §12.4.6) -->
+        {% if o.status != 'Cancelled' %}
+          {% set steps = [('Menunggu', 0), ('Konfirmasi', 1), ('Disiapkan', 2), ('Siap', 3)] %}
+          <div class="order-stepper" aria-label="Tahapan pesanan">
+            {% for s_label, s_idx in steps %}
+              {% if o.status == 'Completed' or s_idx < meta.step_index %}
+                {% set s_cls = 'is-done' %}
+              {% elif s_idx == meta.step_index %}
+                {% set s_cls = 'is-active' %}
+              {% else %}
+                {% set s_cls = '' %}
+              {% endif %}
+              <div class="stepper-seg {{ s_cls }}">
+                <div class="stepper-bar"></div>
+                <span class="stepper-label">{{ s_label }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Dua Kotak Aksi: STATUS PESANAN & PEMBAYARAN (FR-37, FR-39, §6.6) -->
+        <div class="order-action-boxes">
+          <!-- Kotak Status Pesanan -->
+          <div class="action-box">
+            <span class="action-box-title">STATUS PESANAN</span>
+
+            {% if o.status == 'Cancelled' %}
+              <span class="badge status-cancelled">Dibatalkan oleh pembeli</span>
+              <p class="action-box-hint">Tidak perlu tindakan.</p>
+            {% else %}
+              <span class="badge {{ meta.badge_class }}">{{ meta.label }}</span>
+              <p class="action-box-hint">{{ meta.mitra_hint }}</p>
+
+              {% if meta.next_label %}
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block btn-sm"
+                  onclick="window.PringKuMitra.advanceOrder('{{ o.order_id }}', 'next')"
+                >
+                  {{ meta.next_label }}
+                </button>
+              {% endif %}
+
+              {% if meta.prev_status %}
+                <button
+                  type="button"
+                  class="undo-step-link"
+                  onclick="window.PringKuMitra.advanceOrder('{{ o.order_id }}', 'prev')"
+                >
+                  Salah pencet? Kembali ke tahap sebelumnya
+                </button>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <!-- Kotak Pembayaran -->
+          <div class="action-box">
+            <span class="action-box-title">PEMBAYARAN</span>
+
+            {% if o.status == 'Cancelled' %}
+              <p class="action-box-hint">Pesanan dibatalkan, tidak ada pembayaran.</p>
+            {% else %}
+              <span class="badge {{ 'payment-paid' if o.paid else 'payment-unpaid' }}">
+                {{ o.payment_label }}
+              </span>
+
+              {% if o.unpaid_completed_warning %}
+                <div class="alert alert-warning" style="padding:8px 10px; font-size:12px; width:100%;">
+                  {{ icon('alert') }}
+                  <span>Peringatan: Pesanan sudah selesai, namun pembayaran Tunai belum ditandai lunas.</span>
+                </div>
+              {% endif %}
+
+              {% if o.payment_method == 'Tunai' and not o.paid %}
+                <p class="action-box-hint">Klik tombol di bawah setelah kamu menerima uang tunai dari pembeli.</p>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-block btn-sm"
+                  onclick="window.PringKuMitra.markPaid('{{ o.order_id }}')"
+                >
+                  {{ icon('check') }} Tandai Sudah Dibayar
+                </button>
+              {% elif o.payment_method == 'QRIS' %}
+                <p class="action-box-hint">Pembayaran simulasi QRIS sudah masuk. Tidak perlu tindakan.</p>
+              {% else %}
+                <p class="action-box-hint">Pembayaran tunai sudah dikonfirmasi. Tidak perlu tindakan.</p>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state" style="margin-top: 16px;">
+    {{ icon('clipboard') }}
+    <h3>Belum ada pesanan pada kategori ini</h3>
+    <p>Pesanan baru yang masuk ke kantin Anda akan tampil di sini.</p>
+    <a href="{{ url_for('mitra.orders') }}" class="btn btn-primary">Lihat Semua Pesanan</a>
+  </div>
+{% endif %}
+{% endblock %}

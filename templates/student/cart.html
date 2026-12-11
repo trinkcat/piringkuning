@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Keranjang — PringKu{% endblock %}
+
+{% block content %}
+{% if cart['items'] %}
+<div class="cart-layout" id="cartPageRoot">
+  <!-- Daftar Item Keranjang -->
+  <section class="cart-list" id="cartItemsList">
+    {% for item in cart['items'] %}
+      <article class="cart-item" data-cart-food-id="{{ item.food_id }}">
+        <div class="cart-thumb">
+          {% if item.image_path %}
+            <img src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.food_name }}">
+          {% else %}
+            {{ icon('utensils', 'food-placeholder-icon') }}
+          {% endif %}
+        </div>
+
+        <div>
+          <h3 class="cart-item-title">{{ item.food_name }}</h3>
+          <p class="cart-item-meta">{{ item.location_label }} · {{ item.price_formatted }}</p>
+          <div class="cart-item-subtotal" data-item-subtotal="{{ item.food_id }}">{{ item.subtotal_formatted }}</div>
+          {% if item.stock_insufficient %}
+            <span class="form-error">Stok saat ini hanya tersisa {{ item.stock }} porsi. Sesuaikan jumlah sebelum checkout.</span>
+          {% endif %}
+        </div>
+
+        <div class="cart-item-controls">
+          <div class="qty-control">
+            <button
+              type="button"
+              class="qty-btn"
+              aria-label="Kurangi jumlah {{ item.food_name }}"
+              onclick="window.PringKuStudent.changeCartQty({{ item.food_id }}, {{ item.quantity - 1 }})"
+            >−</button>
+            <span class="qty-value" data-item-qty="{{ item.food_id }}">{{ item.quantity }}</span>
+            <button
+              type="button"
+              class="qty-btn"
+              aria-label="Tambah jumlah {{ item.food_name }}"
+              onclick="window.PringKuStudent.changeCartQty({{ item.food_id }}, {{ item.quantity + 1 }})"
+            >+</button>
+          </div>
+          <button
+            type="button"
+            class="cart-remove-btn"
+            onclick="window.PringKuStudent.removeCartItem({{ item.food_id }})"
+          >
+            {{ icon('trash') }} Hapus
+          </button>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <!-- Panel Ringkasan Pesanan (Sticky di Desktop) -->
+  <aside class="cart-summary">
+    <h3 class="section-title" style="margin-bottom: 12px;">Ringkasan Pesanan</h3>
+
+    <div class="summary-row">
+      <span style="color: var(--text-muted);">Jumlah item</span>
+      <strong id="cartTotalPortions">{{ cart.total_portions }} porsi</strong>
+    </div>
+    <div class="summary-row">
+      <span style="color: var(--text-muted);">Subtotal</span>
+      <strong id="cartSubtotalDisplay">{{ cart.total_price_formatted }}</strong>
+    </div>
+
+    <div class="form-group" style="margin-top: 14px;">
+      <label class="form-label" for="cartPickupSlot">Waktu Pengambilan</label>
+      <select id="cartPickupSlot" class="form-control">
+        {% for slot in pickup_slots %}
+          <option value="{{ slot }}">{{ slot }} WIB</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Metode Pembayaran <span class="required-mark">*</span></label>
+      <div class="payment-options" id="cartPaymentOptions">
+        <button type="button" class="payment-option" data-method="QRIS">
+          {{ icon('qr') }} <span>QRIS</span>
+        </button>
+        <button type="button" class="payment-option" data-method="Tunai">
+          {{ icon('cash') }} <span>Tunai (Cash)</span>
+        </button>
+      </div>
+      <span class="form-error" id="cartPaymentError" style="display:none;">Silakan pilih metode pembayaran (QRIS atau Tunai).</span>
+    </div>
+
+    <div class="summary-total-box">
+      <span style="font-weight: 600;">Total Pembayaran</span>
+      <span class="summary-total-price" id="cartTotalDisplay" data-total-raw="{{ cart.total_price }}">{{ cart.total_price_formatted }}</span>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      <button type="button" class="btn btn-danger btn-block" id="clearCartBtn">Kosongkan Keranjang</button>
+    </div>
+  </aside>
+</div>
+{% else %}
+<div class="empty-state">
+  {{ icon('shopping-cart') }}
+  <h3>Keranjangmu masih kosong</h3>
+  <p>Yuk jelajahi makanan surplus lezat dari kantin Universitas Indonesia sebelum kehabisan!</p>
+  <a href="{{ url_for('student.explore') }}" class="btn btn-primary">Jelajahi Makanan</a>
+</div>
+{% endif %}
+{% endblock %}
