@@ -101,12 +101,7 @@ def _migrate_users_table_if_needed(conn):
 
 def init_db(app):
     """Membuat tabel sesuai schema.sql, migrasi jika perlu, dan mengisi 16 kantin UI."""
-    db_path = app.config["DATABASE_PATH"]
-    # os.makedirs(os.path.dirname(db_path), exist_ok=True)
-    if os.environ.get("VERCEL"):
-        db_path = "/tmp/pringku.db"
-    else:
-        db_path = os.path.join(app.instance_path, "pringku.db")
+    db_path = "/tmp/pringku.db"
 
     schema_path = Path(app.root_path).parent / "schema.sql"
     if not schema_path.exists():
