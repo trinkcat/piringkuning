@@ -17,9 +17,14 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "pringku-dev-secret-key-ubah-di-produksi")
 
     # Lokasi basis data SQLite
-    DATABASE_PATH = os.environ.get(
-        "DATABASE_PATH", str(BASE_DIR / "instance" / "pringku.db")
-    )
+    if os.environ.get("VERCEL"):
+        DATABASE_PATH = "/tmp/pringku.db"
+    else:
+        DATABASE_PATH = os.path.join(app.instance_path, "pringku.db")
+    
+    # DATABASE_PATH = os.environ.get(
+    #     "DATABASE_PATH", str(BASE_DIR / "instance" / "pringku.db")
+    # )
 
     # Mode demo lokal: memungkinkan login cepat tanpa server SSO UI / Google OAuth.
     # Set DEMO_MODE=false saat menghubungkan autentikasi SSO UI & Google nyata.
