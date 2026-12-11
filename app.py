@@ -11,7 +11,7 @@ import os
 from pringku import create_app
 from seed_data import ensure_demo_admin_and_logs, seed_demo_data_if_empty
 
-app = create_app()
+app = create_app(init_database=False)
 
 # Saat DEMO_MODE aktif dan database masih kosong (belum ada user),
 # isi otomatis dengan data dummy awal agar aplikasi langsung siap diuji.
